@@ -134,12 +134,12 @@ function Footer({ collapsed }: {collapsed: boolean;}) {
         )}>
         
         <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded bg-slate-700 text-xs font-semibold text-white">
-          AD
+          AU
         </span>
         {!collapsed &&
         <div className="min-w-0 flex-1">
-            <p className="truncate text-xs font-semibold text-white">Ashan Dias</p>
-            <p className="truncate text-[11px] text-slate-400">Network Administrator</p>
+            <p className="truncate text-xs font-semibold text-white">Admin User</p>
+            <p className="truncate text-[11px] text-slate-400">System Administrator</p>
           </div>
         }
         {!collapsed &&

@@ -4,7 +4,7 @@ import { XIcon } from 'lucide-react';
 import { cn } from '../../utils/cn';
 import { FADE, POP } from '../../utils/motion';
 
-interface ModalProps {
+export interface ModalProps {
   open: boolean;
   onClose: () => void;
   title: string;
