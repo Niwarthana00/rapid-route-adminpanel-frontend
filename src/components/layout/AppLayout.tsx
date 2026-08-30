@@ -3,7 +3,7 @@ import { Outlet } from 'react-router-dom';
 import { Sidebar } from './Sidebar';
 import { Header } from './Header';
 import { CommandPalette } from './CommandPalette';
-import { vehicles } from '../../data/fleet';
+import { fleetApi } from '../../services/api';
 
 export interface AppLayoutProps {
   defaultCollapsed?: boolean;
@@ -13,10 +13,22 @@ export function AppLayout({ defaultCollapsed = false }: AppLayoutProps) {
   const [collapsed, setCollapsed] = useState(defaultCollapsed);
   const [mobileOpen, setMobileOpen] = useState(false);
   const [searchOpen, setSearchOpen] = useState(false);
+  const [emergencyCount, setEmergencyCount] = useState(0);
 
-  const emergencyCount = vehicles.filter(
-    (v) => v.status === 'REPAIR' || v.status === 'MAINTENANCE'
-  ).length;
+  useEffect(() => {
+    const fetchFleetStatus = async () => {
+      try {
+        const list = await fleetApi.getVehicles();
+        const count = list.filter(
+          (v) => v.status === 'REPAIR' || v.status === 'MAINTENANCE'
+        ).length;
+        setEmergencyCount(count);
+      } catch (err) {
+        console.error('Failed to load fleet status for header:', err);
+      }
+    };
+    fetchFleetStatus();
+  }, []);
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {

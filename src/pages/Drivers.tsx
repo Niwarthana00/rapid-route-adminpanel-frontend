@@ -1,4 +1,4 @@
-import React, { useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import {
   BadgeCheckIcon,
   FileWarningIcon,
@@ -6,8 +6,8 @@ import {
   PlusIcon,
   ShieldQuestionIcon,
   UserCheckIcon,
-  UsersRoundIcon } from
-'lucide-react';
+  UsersRoundIcon,
+} from 'lucide-react';
 import { PageHeader } from '../components/ui/PageHeader';
 import { Panel } from '../components/ui/Panel';
 import { StatCard } from '../components/ui/StatCard';
@@ -19,8 +19,8 @@ import { Select } from '../components/ui/Field';
 import { Tabs } from '../components/ui/Tabs';
 import { DriverFormModal } from '../components/drivers/DriverFormModal';
 import { DocumentReviewModal } from '../components/drivers/DocumentReviewModal';
-import { driverDocuments, drivers } from '../data/drivers';
 import { Driver, DriverDocument } from '../types/core';
+import { driversApi } from '../services/api';
 import { daysUntil, num, shortDate } from '../utils/format';
 import { expiryLabel, expiryTone } from '../utils/status';
 
@@ -28,10 +28,35 @@ export function Drivers() {
   const [tab, setTab] = useState('directory');
   const [classFilter, setClassFilter] = useState('ALL');
   const [statusFilter, setStatusFilter] = useState('ALL');
+  const [searchQuery, setSearchQuery] = useState('');
   const [formOpen, setFormOpen] = useState(false);
   const [editing, setEditing] = useState<Driver | null>(null);
-  const [docs, setDocs] = useState<DriverDocument[]>(driverDocuments);
+  const [drivers, setDrivers] = useState<Driver[]>([]);
+  const [docs, setDocs] = useState<DriverDocument[]>([]);
   const [reviewDoc, setReviewDoc] = useState<DriverDocument | null>(null);
+
+  const loadDriversData = async (query = searchQuery, status = statusFilter) => {
+    try {
+      const [dvrList, docList] = await Promise.all([
+        driversApi.getDrivers({
+          search: query.trim() || undefined,
+          status: status === 'ALL' ? undefined : status,
+        }),
+        driversApi.getDocuments(),
+      ]);
+      setDrivers(dvrList);
+      setDocs(docList);
+    } catch (err) {
+      console.error('Error fetching drivers:', err);
+    }
+  };
+
+  useEffect(() => {
+    const handler = setTimeout(() => {
+      loadDriversData(searchQuery, statusFilter);
+    }, 300);
+    return () => clearTimeout(handler);
+  }, [searchQuery, statusFilter]);
 
   const expiringSoon = drivers.filter((d) => {
     const days = daysUntil(d.licenseExpiry);
@@ -41,12 +66,12 @@ export function Drivers() {
 
   const filtered = useMemo(
     () =>
-    drivers.filter(
-      (d) =>
-      (classFilter === 'ALL' || d.licenseClass === classFilter) && (
-      statusFilter === 'ALL' || d.status === statusFilter)
-    ),
-    [classFilter, statusFilter]
+      drivers.filter(
+        (d) =>
+          (classFilter === 'ALL' || d.licenseClass === classFilter) &&
+          (statusFilter === 'ALL' || d.status === statusFilter)
+      ),
+    [drivers, classFilter, statusFilter]
   );
 
   const openEdit = (driver: Driver) => {
@@ -54,30 +79,61 @@ export function Drivers() {
     setFormOpen(true);
   };
 
-  const setVerification = (id: string, verification: 'VERIFIED' | 'REJECTED') =>
-  setDocs((prev) =>
-  prev.map((d) =>
-  d.id === id ?
-  {
-    ...d,
-    verification,
-    verifiedBy: 'admin@rapidroute.lk',
-    verifiedAt: '2026-08-25T09:52:00'
-  } :
-  d
-  )
-  );
+  const handleSaveDriver = async (saved: Driver) => {
+    try {
+      if (editing) {
+        await driversApi.updateDriver(editing.id, saved);
+      } else {
+        await driversApi.createDriver(saved);
+      }
+      setFormOpen(false);
+      setEditing(null);
+      loadDriversData();
+    } catch (err) {
+      console.error('Failed to save driver:', err);
+    }
+  };
+
+  const handleDeleteDriver = async (id: string) => {
+    if (!confirm('Are you sure you want to deactivate this driver?')) return;
+    try {
+      await driversApi.deleteDriver(id);
+      loadDriversData();
+    } catch (err) {
+      console.error('Failed to delete driver:', err);
+    }
+  };
+
+  const handleSetVerification = async (id: string, verification: 'VERIFIED' | 'REJECTED') => {
+    try {
+      await driversApi.verifyDocument(id, verification, 'admin@rapidroute.lk');
+      setDocs((prev) =>
+        prev.map((d) =>
+          d.id === id
+            ? {
+                ...d,
+                verification,
+                verifiedBy: 'admin@rapidroute.lk',
+                verifiedAt: new Date().toISOString(),
+              }
+            : d
+        )
+      );
+    } catch (err) {
+      console.error('Failed to verify document:', err);
+    }
+  };
 
   const driverColumns: Column<Driver>[] = [
-  {
-    key: 'name',
-    header: 'Driver',
-    alwaysVisible: true,
-    sortValue: (d) => d.fullName,
-    render: (d) =>
-    <div className="flex items-center gap-2.5">
+    {
+      key: 'name',
+      header: 'Driver',
+      alwaysVisible: true,
+      sortValue: (d) => d.fullName,
+      render: (d) => (
+        <div className="flex items-center gap-2.5">
           <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded bg-slate-900 text-[11px] font-semibold text-white dark:bg-slate-700">
-            {d.avatar}
+            {d.avatar || d.fullName?.split(' ').map((n) => n[0]).join('').slice(0, 2)}
           </span>
           <div className="min-w-0">
             <p className="truncate font-semibold text-slate-900 dark:text-slate-100">
@@ -86,335 +142,330 @@ export function Drivers() {
             <p className="truncate text-xs text-slate-500 dark:text-slate-400">{d.id}</p>
           </div>
         </div>
-
-  },
-  {
-    key: 'nic',
-    header: 'NIC',
-    sortValue: (d) => d.nic,
-    render: (d) => <span className="font-mono text-xs tabular-nums">{d.nic}</span>
-  },
-  {
-    key: 'license',
-    header: 'License',
-    sortValue: (d) => d.licenseNo,
-    render: (d) =>
-    <div>
-          <p className="font-mono text-xs tabular-nums text-slate-800 dark:text-slate-200">
+      ),
+    },
+    {
+      key: 'nic',
+      header: 'NIC',
+      sortValue: (d) => d.nic,
+      render: (d) => <span className="font-mono text-xs tabular-nums">{d.nic}</span>,
+    },
+    {
+      key: 'license',
+      header: 'License',
+      sortValue: (d) => d.licenseNo,
+      render: (d) => (
+        <div>
+          <p className="font-mono text-xs tabular-nums font-medium text-slate-900 dark:text-slate-100">
             {d.licenseNo}
           </p>
-          <p className="text-xs text-slate-500">Class {d.licenseClass}</p>
+          <p className="text-[11px] text-slate-500">Class {d.licenseClass}</p>
         </div>
-
-  },
-  { key: 'phone', header: 'Phone', render: (d) => <span className="tabular-nums">{d.phone}</span> },
-  {
-    key: 'vehicle',
-    header: 'Assigned vehicle',
-    sortValue: (d) => d.assignedVehicle ?? 'zzz',
-    render: (d) =>
-    d.assignedVehicle ?
-    <span className="tabular-nums">{d.assignedVehicle}</span> :
-
-    <span className="text-slate-400">Unassigned</span>
-
-  },
-  {
-    key: 'expiry',
-    header: 'License expiry',
-    sortValue: (d) => d.licenseExpiry,
-    render: (d) => {
-      const days = daysUntil(d.licenseExpiry);
-      return (
-        <div className="flex flex-col gap-1">
-            <span className="tabular-nums text-slate-700 dark:text-slate-300">
+      ),
+    },
+    {
+      key: 'expiry',
+      header: 'License expiry',
+      sortValue: (d) => d.licenseExpiry,
+      render: (d) => {
+        const days = daysUntil(d.licenseExpiry);
+        return (
+          <div>
+            <p className="tabular-nums text-slate-700 dark:text-slate-300">
               {shortDate(d.licenseExpiry)}
+            </p>
+            <span
+              className={`inline-block text-[11px] font-medium ${
+                expiryTone(days) === 'danger'
+                  ? 'text-red-600 dark:text-red-400'
+                  : expiryTone(days) === 'warning'
+                  ? 'text-amber-600 dark:text-amber-400'
+                  : 'text-slate-500 dark:text-slate-400'
+              }`}>
+              {expiryLabel(days)}
             </span>
-            <StatusBadge label={expiryLabel(days)} tone={expiryTone(days)} />
-          </div>);
-
-    }
-  },
-  {
-    key: 'status',
-    header: 'Status',
-    sortValue: (d) => d.status,
-    render: (d) =>
-    <div className="flex flex-wrap items-center gap-1.5">
-          <StatusBadge label={d.status} />
-          {d.onDuty && <StatusBadge label="ON DUTY" tone="info" />}
-        </div>
-
-  },
-  {
-    key: 'actions',
-    header: '',
-    align: 'right',
-    alwaysVisible: true,
-    render: (d) =>
-    <RowMenu
-      actions={[
-      {
-        label: 'Edit driver',
-        icon: <PencilIcon className="h-3.5 w-3.5" />,
-        onSelect: () => openEdit(d)
+          </div>
+        );
       },
-      { label: 'View compliance docs', onSelect: () => setTab('documents') },
-      { label: 'Assign vehicle', onSelect: () => openEdit(d) },
-      {
-        label: d.status === 'ACTIVE' ? 'Deactivate driver' : 'Reactivate driver',
-        onSelect: () => undefined,
-        destructive: d.status === 'ACTIVE'
-      }]
-      } />
-
-
-  }];
-
+    },
+    {
+      key: 'phone',
+      header: 'Phone',
+      sortValue: (d) => d.phone,
+      render: (d) => <span className="tabular-nums text-slate-600 dark:text-slate-300">{d.phone}</span>,
+    },
+    {
+      key: 'vehicle',
+      header: 'Assigned bus',
+      sortValue: (d) => d.assignedVehicle ?? '',
+      render: (d) =>
+        d.assignedVehicle ? (
+          <span className="rounded border border-slate-200 bg-slate-50 px-2 py-0.5 text-xs font-semibold tabular-nums text-slate-700 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-300">
+            {d.assignedVehicle}
+          </span>
+        ) : (
+          <span className="text-xs text-slate-400">Standby / Unassigned</span>
+        ),
+    },
+    {
+      key: 'duty',
+      header: 'Duty state',
+      sortValue: (d) => (d.onDuty ? 1 : 0),
+      render: (d) => (
+        <span
+          className={`inline-flex items-center gap-1 text-xs font-semibold ${
+            d.onDuty ? 'text-blue-600 dark:text-blue-400' : 'text-slate-500'
+          }`}>
+          <span
+            className={`h-2 w-2 rounded-full ${
+              d.onDuty ? 'bg-blue-600' : 'bg-slate-300 dark:bg-slate-600'
+            }`}
+          />
+          {d.onDuty ? 'On duty' : 'Off duty'}
+        </span>
+      ),
+    },
+    {
+      key: 'status',
+      header: 'Status',
+      sortValue: (d) => d.status,
+      render: (d) => <StatusBadge label={d.status} />,
+    },
+    {
+      key: 'actions',
+      header: '',
+      align: 'right',
+      render: (d) => (
+        <RowMenu
+          items={[
+            {
+              label: 'Edit driver',
+              icon: <PencilIcon className="h-4 w-4" />,
+              onClick: () => openEdit(d),
+            },
+            {
+              label: 'Deactivate driver',
+              tone: 'danger',
+              onClick: () => handleDeleteDriver(d.id),
+            },
+          ]}
+        />
+      ),
+    },
+  ];
 
   const docColumns: Column<DriverDocument>[] = [
-  {
-    key: 'driver',
-    header: 'Driver',
-    alwaysVisible: true,
-    sortValue: (d) => d.driverName,
-    render: (d) =>
-    <div>
-          <p className="font-semibold text-slate-900 dark:text-slate-100">
-            {d.driverName}
-          </p>
-          <p className="text-xs text-slate-500">{d.driverId}</p>
+    {
+      key: 'driver',
+      header: 'Driver',
+      alwaysVisible: true,
+      sortValue: (d) => d.driverName,
+      render: (d) => (
+        <div>
+          <p className="font-semibold text-slate-900 dark:text-slate-100">{d.driverName}</p>
+          <p className="text-xs text-slate-500 dark:text-slate-400">{d.driverId}</p>
         </div>
-
-  },
-  {
-    key: 'type',
-    header: 'Document',
-    sortValue: (d) => d.docType,
-    render: (d) =>
-    <div>
-          <p className="font-semibold text-slate-800 dark:text-slate-200">
-            {d.docType.replace(/_/g, ' ')}
-          </p>
-          <p className="font-mono text-xs tabular-nums text-slate-500">{d.docNo}</p>
+      ),
+    },
+    {
+      key: 'docType',
+      header: 'Document type',
+      sortValue: (d) => d.docType,
+      render: (d) => (
+        <span className="rounded bg-slate-100 px-2 py-0.5 text-xs font-medium text-slate-700 dark:bg-slate-800 dark:text-slate-300">
+          {d.docType?.replace('_', ' ')}
+        </span>
+      ),
+    },
+    {
+      key: 'docNo',
+      header: 'Document ref #',
+      sortValue: (d) => d.docNo || d.id,
+      render: (d) => (
+        <span className="font-mono text-xs tabular-nums">
+          {d.docNo || (d as any).doc_no || (d as any).filePath?.split('/').pop() || `DOC-${d.id.slice(0, 8).toUpperCase()}`}
+        </span>
+      ),
+    },
+    {
+      key: 'validity',
+      header: 'Validity range',
+      sortValue: (d) => d.expiresAt,
+      render: (d) => (
+        <div className="text-xs text-slate-600 dark:text-slate-400">
+          <p className="tabular-nums">Issued: {shortDate(d.issuedAt)}</p>
+          <p className="tabular-nums">Expires: {shortDate(d.expiresAt)}</p>
         </div>
-
-  },
-  {
-    key: 'issued',
-    header: 'Issued',
-    sortValue: (d) => d.issuedAt,
-    render: (d) => <span className="tabular-nums">{shortDate(d.issuedAt)}</span>
-  },
-  {
-    key: 'expires',
-    header: 'Expires',
-    sortValue: (d) => d.expiresAt,
-    render: (d) => {
-      const days = daysUntil(d.expiresAt);
-      return (
-        <div className="flex flex-col gap-1">
-            <span className="tabular-nums">{shortDate(d.expiresAt)}</span>
-            <StatusBadge label={expiryLabel(days)} tone={expiryTone(days)} />
-          </div>);
-
-    }
-  },
-  {
-    key: 'verification',
-    header: 'Verification',
-    sortValue: (d) => d.verification,
-    render: (d) =>
-    <div className="space-y-1">
-          <StatusBadge label={d.verification} />
-          {d.verifiedBy &&
-      <p className="text-[11px] text-slate-500">
-              {d.verifiedBy} · {shortDate(d.verifiedAt ?? '')}
-            </p>
-      }
+      ),
+    },
+    {
+      key: 'verification',
+      header: 'Verification state',
+      sortValue: (d) => d.verification,
+      render: (d) => <StatusBadge label={d.verification} />,
+    },
+    {
+      key: 'actions',
+      header: 'Audit & Actions',
+      align: 'right',
+      render: (d) => (
+        <div className="flex items-center justify-end gap-2">
+          {d.verification === 'PENDING' ? (
+            <>
+              <Button size="sm" variant="secondary" onClick={() => setReviewDoc(d)}>
+                Review
+              </Button>
+              <Button size="sm" variant="primary" onClick={() => handleSetVerification(d.id, 'VERIFIED')}>
+                Verify
+              </Button>
+            </>
+          ) : (
+            <span className="text-xs text-slate-500">
+              Verified by {d.verifiedBy ? d.verifiedBy.split('@')[0] : 'admin'}
+            </span>
+          )}
         </div>
-
-  },
-  {
-    key: 'review',
-    header: '',
-    align: 'right',
-    alwaysVisible: true,
-    render: (d) =>
-    <Button size="sm" onClick={() => setReviewDoc(d)}>
-          Review
-        </Button>
-
-  }];
-
-
-  const expiringDocs = [...docs].sort(
-    (a, b) => daysUntil(a.expiresAt) - daysUntil(b.expiresAt)
-  );
+      ),
+    },
+  ];
 
   return (
     <div className="space-y-6">
       <PageHeader
         title="Driver Management & Compliance"
-        subtitle="core.drivers directory with RMV license tracking, medical clearance and background-check verification."
+        subtitle="National transit compliance, license expiry monitoring, driving permits and document verification ledger."
         actions={
-        <Button
-          variant="primary"
-          onClick={() => {
-            setEditing(null);
-            setFormOpen(true);
-          }}>
-          
+          <Button
+            variant="primary"
+            onClick={() => {
+              setEditing(null);
+              setFormOpen(true);
+            }}>
             <PlusIcon className="h-4 w-4" />
-            Add driver
+            Add new driver
           </Button>
-        } />
-      
+        }
+      />
 
       <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
         <StatCard
-          label="Total drivers"
-          value={num(drivers.length)}
-          hint={`${drivers.filter((d) => d.status === 'ACTIVE').length} active · ${drivers.filter((d) => d.status === 'INACTIVE').length} inactive`}
-          icon={<UsersRoundIcon className="h-4 w-4" />} />
-        
+          label="Total active drivers"
+          value={num(drivers.filter((d) => d.status === 'ACTIVE').length)}
+          hint={`of ${drivers.length} registered in system`}
+          icon={<UsersRoundIcon className="h-4 w-4" />}
+        />
         <StatCard
-          label="Active on duty"
+          label="Drivers on active duty"
           value={num(drivers.filter((d) => d.onDuty).length)}
-          hint="Currently signed on to a trip"
+          hint="Currently assigned to live trips"
           live
-          icon={<UserCheckIcon className="h-4 w-4" />} />
-        
+          icon={<UserCheckIcon className="h-4 w-4" />}
+        />
         <StatCard
-          label="Docs expiring < 30 days"
-          value={num(expiringSoon.length)}
-          hint="core.v_expiring_driver_docs"
-          accent="amber"
-          icon={<FileWarningIcon className="h-4 w-4" />} />
-        
-        <StatCard
-          label="Unverified documents"
+          label="Pending document verification"
           value={num(unverified.length)}
-          hint="Awaiting compliance review"
-          accent={unverified.length > 0 ? 'red' : 'default'}
-          icon={<ShieldQuestionIcon className="h-4 w-4" />} />
-        
+          hint="NIC, medical & background checks"
+          accent="amber"
+          icon={<ShieldQuestionIcon className="h-4 w-4" />}
+        />
+        <StatCard
+          label="Licenses expiring in 30 days"
+          value={num(expiringSoon.length)}
+          hint="Mandatory renewal required"
+          accent="red"
+          icon={<FileWarningIcon className="h-4 w-4" />}
+        />
       </div>
 
-      <Tabs
-        items={[
-        { id: 'directory', label: 'Driver directory', count: filtered.length },
-        {
-          id: 'documents',
-          label: 'Document verification & expiry',
-          count: unverified.length
-        }]
-        }
-        value={tab}
-        onChange={setTab} />
-      
-
-      {tab === 'directory' ?
       <Panel bodyClassName="p-0">
-          <DataTable
-          rows={filtered}
-          columns={driverColumns}
-          rowKey={(d) => d.id}
-          searchValue={(d) => `${d.fullName} ${d.nic} ${d.licenseNo} ${d.phone}`}
-          searchPlaceholder="Search name, NIC or license…"
-          pageSize={8}
-          toolbarLeft={
-          <div className="flex items-center gap-2">
-                <Select
-              aria-label="License class filter"
-              value={classFilter}
-              onChange={(e) => setClassFilter(e.target.value)}
-              className="w-[130px]">
-              
-                  <option value="ALL">All classes</option>
-                  <option value="D">Class D</option>
-                  <option value="DE">Class DE</option>
-                </Select>
-                <Select
-              aria-label="Status filter"
-              value={statusFilter}
-              onChange={(e) => setStatusFilter(e.target.value)}
-              className="w-[130px]">
-              
-                  <option value="ALL">All statuses</option>
-                  <option value="ACTIVE">Active</option>
-                  <option value="INACTIVE">Inactive</option>
-                </Select>
+        <div className="border-b border-slate-200 px-4 py-3 dark:border-slate-800">
+          <Tabs
+            active={tab}
+            onChange={setTab}
+            tabs={[
+              { id: 'directory', label: 'Driver Directory', count: drivers.length },
+              {
+                id: 'documents',
+                label: 'Document Verification & Audit',
+                count: unverified.length > 0 ? unverified.length : undefined,
+              },
+            ]}
+          />
+        </div>
+
+        {tab === 'directory' ? (
+          <div>
+            <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 px-4 py-3 dark:border-slate-800">
+              <div className="flex flex-wrap items-center gap-3">
+                <div className="flex items-center gap-2">
+                  <span className="text-xs font-semibold text-slate-500">License class:</span>
+                  <Select
+                    className="w-32"
+                    value={classFilter}
+                    onChange={(e) => setClassFilter(e.target.value)}>
+                    <option value="ALL">All classes</option>
+                    <option value="D">Class D (Bus)</option>
+                    <option value="DE">Class DE (Articulated)</option>
+                  </Select>
+                </div>
+                <div className="flex items-center gap-2">
+                  <span className="text-xs font-semibold text-slate-500">Status:</span>
+                  <Select
+                    className="w-32"
+                    value={statusFilter}
+                    onChange={(e) => setStatusFilter(e.target.value)}>
+                    <option value="ALL">All states</option>
+                    <option value="ACTIVE">Active</option>
+                    <option value="INACTIVE">Inactive</option>
+                  </Select>
+                </div>
               </div>
-          } />
-        
-        </Panel> :
-
-      <div className="space-y-4">
-          <Panel
-          title="Expiring within 30 days"
-          description="Mirrors core.v_expiring_driver_docs — renew before the license or medical lapses.">
-          
-            <ul className="grid gap-3 md:grid-cols-2 xl:grid-cols-3">
-              {expiringDocs.
-            filter((d) => daysUntil(d.expiresAt) <= 30).
-            map((d) => {
-              const days = daysUntil(d.expiresAt);
-              return (
-                <li
-                  key={d.id}
-                  className="flex flex-col rounded border border-[#FDE68A] bg-[#FEF3C7] p-3 dark:border-amber-500/30 dark:bg-amber-500/10">
-                  
-                      <div className="flex items-start justify-between gap-2">
-                        <div className="min-w-0">
-                          <p className="truncate text-sm font-semibold text-slate-900 dark:text-slate-100">
-                            {d.driverName}
-                          </p>
-                          <p className="text-xs text-slate-600 dark:text-slate-300">
-                            {d.docType.replace(/_/g, ' ')} · {d.docNo}
-                          </p>
-                        </div>
-                        <StatusBadge label={expiryLabel(days)} tone={expiryTone(days)} />
-                      </div>
-                      <p className="mt-2 text-xs tabular-nums text-slate-600 dark:text-slate-300">
-                        Expires {shortDate(d.expiresAt)}
-                      </p>
-                      <div className="mt-auto pt-3">
-                        <Button size="sm" onClick={() => setReviewDoc(d)}>
-                          <BadgeCheckIcon className="h-3.5 w-3.5" />
-                          Review document
-                        </Button>
-                      </div>
-                    </li>);
-
-            })}
-            </ul>
-          </Panel>
-          <Panel bodyClassName="p-0" title="All driver documents">
+            </div>
             <DataTable
-            rows={expiringDocs}
+              rows={filtered}
+              columns={driverColumns}
+              rowKey={(d) => d.id}
+              search={searchQuery}
+              onSearchChange={setSearchQuery}
+              searchValue={(d) => `${d.fullName} ${d.nic} ${d.licenseNo} ${d.phone} ${d.id}`}
+              searchPlaceholder="Search drivers by name, NIC, license…"
+              pageSize={10}
+            />
+          </div>
+        ) : (
+          <DataTable
+            rows={docs}
             columns={docColumns}
             rowKey={(d) => d.id}
-            searchValue={(d) => `${d.driverName} ${d.docType} ${d.docNo}`}
-            searchPlaceholder="Search driver or document…"
-            pageSize={8} />
-          
-          </Panel>
-        </div>
-      }
+            searchValue={(d) => `${d.driverName} ${d.docNo} ${d.docType}`}
+            searchPlaceholder="Search document audits…"
+            pageSize={10}
+          />
+        )}
+      </Panel>
 
       <DriverFormModal
         open={formOpen}
-        onClose={() => setFormOpen(false)}
-        driver={editing} />
-      
-      <DocumentReviewModal
-        open={Boolean(reviewDoc)}
-        onClose={() => setReviewDoc(null)}
-        document={reviewDoc}
-        onVerify={(id) => setVerification(id, 'VERIFIED')}
-        onReject={(id) => setVerification(id, 'REJECTED')} />
-      
-    </div>);
+        onClose={() => {
+          setFormOpen(false);
+          setEditing(null);
+        }}
+        initial={editing}
+        onSave={handleSaveDriver}
+      />
 
+      <DocumentReviewModal
+        doc={reviewDoc}
+        onClose={() => setReviewDoc(null)}
+        onVerify={(id) => {
+          handleSetVerification(id, 'VERIFIED');
+          setReviewDoc(null);
+        }}
+        onReject={(id) => {
+          handleSetVerification(id, 'REJECTED');
+          setReviewDoc(null);
+        }}
+      />
+    </div>
+  );
 }

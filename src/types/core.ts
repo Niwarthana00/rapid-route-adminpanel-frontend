@@ -109,7 +109,9 @@ export interface TransitRoute {
   routeNumber: string;
   name: string;
   originHaltId: string;
+  originHaltName?: string;
   destinationHaltId: string;
+  destinationHaltName?: string;
   distanceKm: number;
   durationMinutes: number;
   isActive: boolean;

@@ -1,0 +1,1662 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 6240 3600" width="6240" height="3600" style="background:#090d16; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;">
+<defs>
+  <style>
+    .title-main { font-size: 38px; font-weight: 800; fill: #f8fafc; letter-spacing: -0.5px; }
+    .sub-main { font-size: 18px; fill: #94a3b8; }
+    .screen-tag { font-size: 13px; font-weight: 700; fill: #60a5fa; letter-spacing: 1px; text-transform: uppercase; }
+    .screen-heading { font-size: 24px; font-weight: 700; fill: #f8fafc; }
+    .text-title { font-size: 18px; font-weight: 700; fill: #f8fafc; }
+    .text-body { font-size: 13px; fill: #94a3b8; }
+    .text-dim { font-size: 12px; fill: #64748b; }
+    .text-bold { font-weight: 600; }
+    .text-white { fill: #f8fafc; }
+    .kpi-num { font-size: 28px; font-weight: 700; fill: #f8fafc; }
+    .kpi-lbl { font-size: 13px; font-weight: 600; fill: #94a3b8; }
+    .nav-label { font-size: 14px; font-weight: 500; fill: #94a3b8; }
+    .nav-label-active { font-size: 14px; font-weight: 600; fill: #ffffff; }
+    .tbl-head { font-size: 12px; font-weight: 600; fill: #94a3b8; text-transform: uppercase; letter-spacing: 0.5px; }
+    .tbl-cell { font-size: 13px; fill: #e2e8f0; }
+    .badge-txt { font-size: 11px; font-weight: 600; text-anchor: middle; }
+    .btn-lbl { font-size: 13px; font-weight: 600; fill: #ffffff; text-anchor: middle; }
+    .btn-outline-lbl { font-size: 13px; font-weight: 600; fill: #94a3b8; text-anchor: middle; }
+  </style>
+
+  <!-- Gradients & Shadows for Wireframe Polishing -->
+  <linearGradient id="mapGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+    <stop offset="0%" stop-color="#1e293b"/>
+    <stop offset="100%" stop-color="#0f172a"/>
+  </linearGradient>
+  <linearGradient id="chartGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+    <stop offset="0%" stop-color="#3b82f6" stop-opacity="0.4"/>
+    <stop offset="100%" stop-color="#3b82f6" stop-opacity="0.0"/>
+  </linearGradient>
+</defs>
+
+<!-- CANVAS HEADER -->
+<g id="Figma-Canvas-Header">
+  <rect x="0" y="0" width="6240" height="200" fill="#0f172a"/>
+  <rect x="0" y="196" width="6240" height="4" fill="#3b82f6"/>
+  
+  <rect x="80" y="45" width="48" height="48" rx="12" fill="#3b82f6"/>
+  <text x="104" y="76" font-size="24" font-weight="900" fill="#ffffff" text-anchor="middle">RR</text>
+  
+  <text x="148" y="70" class="title-main">Rapid Route — Complete Admin Panel UI/UX Wireframe Kit</text>
+  <text x="148" y="105" class="sub-main">Figma Compatible Vector Wireframe • 8 Interactive Core Screens • Includes Responsive Nav, Seat Maps, GPS Tracker, Live Dispatch &amp; Analytics</text>
+  
+  <rect x="5200" y="60" width="220" height="48" rx="8" fill="#1e293b" stroke="#334155" stroke-width="1.5"/>
+  <text x="5310" y="90" font-size="14" font-weight="600" fill="#38bdf8" text-anchor="middle">100% Vector &amp; Layers</text>
+
+  <rect x="5440" y="60" width="220" height="48" rx="8" fill="#1e293b" stroke="#334155" stroke-width="1.5"/>
+  <text x="5550" y="90" font-size="14" font-weight="600" fill="#a855f7" text-anchor="middle">8 Full Artboards</text>
+
+  <rect x="5680" y="60" width="240" height="48" rx="8" fill="#3b82f6"/>
+  <text x="5800" y="90" font-size="14" font-weight="700" fill="#ffffff" text-anchor="middle">Open in Figma Ready</text>
+</g>
+
+<!-- ======================================================== -->
+<!-- Dashboard & Realtime Live Map -->
+<!-- ======================================================== -->
+<g id="Screen-1-Dashboard" transform="translate(80, 260)">
+  <!-- Screen Outer Frame & Border -->
+  <rect x="0" y="-50" width="1440" height="40" fill="none"/>
+  <text x="0" y="-28" class="screen-tag">WIRE-01 / UI WIREFRAME</text>
+  <text x="140" y="-28" class="screen-heading">Dashboard & Realtime Live Map</text>
+  <text x="1440" y="-28" class="screen-desc" text-anchor="end">Overview, KPI Metrics, Live GPS Fleet Tracker & Route Delays</text>
+
+  <!-- Screen Surface Frame -->
+  <rect x="0" y="0" width="1440" height="920" rx="12" fill="#0f172a" stroke="#334155" stroke-width="2"/>
+  
+  <!-- Sidebar -->
+  <g id="Screen-1-Dashboard-Sidebar">
+    <rect x="0" y="0" width="220" height="920" fill="#1e293b"/>
+<line x1="220" y1="0" x2="220" y2="920" stroke="#334155" stroke-width="1"/>
+<rect x="20" y="24" width="32" height="32" rx="8" fill="#3b82f6"/>
+<text x="36" y="46" font-size="16" font-weight="800" fill="#ffffff" text-anchor="middle">RR</text>
+<text x="64" y="42" font-size="16" font-weight="700" fill="#f8fafc">Rapid Route</text>
+<text x="64" y="54" font-size="10" font-weight="500" fill="#60a5fa">ADMIN SUITE</text>
+<line x1="20" y1="72" x2="200" y2="72" stroke="#334155" stroke-width="1"/>
+<rect x="12" y="78" width="196" height="38" rx="8" fill="#3b82f6" fill-opacity="0.2" stroke="#3b82f6" stroke-width="1"/>
+<circle cx="28" cy="96" r="4" fill="#3b82f6"/>
+<text x="44" y="100" class="nav-label-active">Dashboard</text>
+<circle cx="28" cy="140" r="3" fill="#64748b"/>
+<text x="44" y="144" class="nav-label">Drivers</text>
+<circle cx="28" cy="184" r="3" fill="#64748b"/>
+<text x="44" y="188" class="nav-label">Fleet</text>
+<circle cx="28" cy="228" r="3" fill="#64748b"/>
+<text x="44" y="232" class="nav-label">Routes</text>
+<circle cx="28" cy="272" r="3" fill="#64748b"/>
+<text x="44" y="276" class="nav-label">Schedules</text>
+<circle cx="28" cy="316" r="3" fill="#64748b"/>
+<text x="44" y="320" class="nav-label">Bookings</text>
+<circle cx="28" cy="360" r="3" fill="#64748b"/>
+<text x="44" y="364" class="nav-label">Finance</text>
+<circle cx="28" cy="404" r="3" fill="#64748b"/>
+<text x="44" y="408" class="nav-label">System</text>
+<line x1="20" y1="850" x2="200" y2="850" stroke="#334155" stroke-width="1"/>
+<circle cx="38" cy="884" r="18" fill="#3b82f6"/>
+<text x="38" y="889" font-size="12" font-weight="700" fill="#ffffff" text-anchor="middle">AD</text>
+<text x="66" y="878" font-size="13" font-weight="600" fill="#f8fafc">Admin User</text>
+<text x="66" y="892" font-size="11" fill="#10b981">● Super Admin</text>
+  </g>
+
+  <!-- Header -->
+  <g id="Screen-1-Dashboard-Header">
+    <rect x="220" y="0" width="1220" height="70" fill="#1e293b"/>
+<line x1="220" y1="70" x2="1440" y2="70" stroke="#334155" stroke-width="1"/>
+<text x="250" y="38" class="text-title">Dashboard & Realtime Live Map</text>
+<text x="250" y="55" class="text-dim">Overview, KPI Metrics, Live GPS Fleet Tracker & Route Delays</text>
+<rect x="880" y="16" width="280" height="38" rx="8" fill="#0f172a" stroke="#334155" stroke-width="1"/>
+<circle cx="900" cy="35" r="5" stroke="#64748b" stroke-width="1.5" fill="none"/>
+<line x1="904" y1="39" x2="909" y2="44" stroke="#64748b" stroke-width="1.5"/>
+<text x="920" y="39" font-size="12" fill="#64748b">Search anything (Routes, IDs)...</text>
+<rect x="1180" y="18" width="105" height="34" rx="17" fill="#10b981" fill-opacity="0.15" stroke="#10b981" stroke-width="1"/>
+<circle cx="1194" cy="35" r="4" fill="#10b981"/>
+<text x="1206" y="39" font-size="11" font-weight="700" fill="#10b981">LIVE API</text>
+<rect x="1300" y="18" width="34" height="34" rx="8" fill="#0f172a" stroke="#334155" stroke-width="1"/>
+<circle cx="1317" cy="33" r="6" fill="none" stroke="#94a3b8" stroke-width="1.5"/>
+<circle cx="1322" cy="26" r="3.5" fill="#ef4444"/>
+<rect x="1345" y="18" width="34" height="34" rx="8" fill="#0f172a" stroke="#334155" stroke-width="1"/>
+<circle cx="1362" cy="35" r="5" fill="none" stroke="#94a3b8" stroke-width="1.5"/>
+  </g>
+
+  <!-- Main Content Body -->
+  <g id="Screen-1-Dashboard-Content" transform="translate(240, 90)">
+
+    <g id="StatCard-1" transform="translate(0, 0)">
+      <rect x="0" y="0" width="275" height="100" rx="10" fill="#1e293b" stroke="#334155" stroke-width="1"/>
+      <rect x="16" y="16" width="6" height="24" rx="3" fill="#3b82f6"/>
+      <text x="32" y="28" class="kpi-lbl">Active Fleet on Road</text>
+      <text x="16" y="66" class="kpi-num">42 Buses</text>
+      <text x="16" y="86" class="text-dim">+4 since 08:00 AM</text>
+      <rect x="200" y="16" width="60" height="22" rx="11" fill="#3b82f6" fill-opacity="0.15"/>
+      <text x="230" y="31" class="badge-txt" fill="#3b82f6">Live</text>
+    </g>
+    <g id="StatCard-2" transform="translate(290, 0)">
+      <rect x="0" y="0" width="275" height="100" rx="10" fill="#1e293b" stroke="#334155" stroke-width="1"/>
+      <rect x="16" y="16" width="6" height="24" rx="3" fill="#10b981"/>
+      <text x="32" y="28" class="kpi-lbl">Today Bookings</text>
+      <text x="16" y="66" class="kpi-num">1,248 Tickets</text>
+      <text x="16" y="86" class="text-dim">+18.2% vs yesterday</text>
+      <rect x="200" y="16" width="60" height="22" rx="11" fill="#10b981" fill-opacity="0.15"/>
+      <text x="230" y="31" class="badge-txt" fill="#10b981">Trending</text>
+    </g>
+    <g id="StatCard-3" transform="translate(580, 0)">
+      <rect x="0" y="0" width="275" height="100" rx="10" fill="#1e293b" stroke="#334155" stroke-width="1"/>
+      <rect x="16" y="16" width="6" height="24" rx="3" fill="#8b5cf6"/>
+      <text x="32" y="28" class="kpi-lbl">Daily Revenue</text>
+      <text x="16" y="66" class="kpi-num">LKR 384,500</text>
+      <text x="16" y="86" class="text-dim">Target: 92% Reached</text>
+      <rect x="200" y="16" width="60" height="22" rx="11" fill="#8b5cf6" fill-opacity="0.15"/>
+      <text x="230" y="31" class="badge-txt" fill="#8b5cf6">Finance</text>
+    </g>
+    <g id="StatCard-4" transform="translate(870, 0)">
+      <rect x="0" y="0" width="275" height="100" rx="10" fill="#1e293b" stroke="#334155" stroke-width="1"/>
+      <rect x="16" y="16" width="6" height="24" rx="3" fill="#f59e0b"/>
+      <text x="32" y="28" class="kpi-lbl">On-Time Performance</text>
+      <text x="16" y="66" class="kpi-num">96.4%</text>
+      <text x="16" y="86" class="text-dim">Avg Delay: 3.2 mins</text>
+      <rect x="200" y="16" width="60" height="22" rx="11" fill="#f59e0b" fill-opacity="0.15"/>
+      <text x="230" y="31" class="badge-txt" fill="#f59e0b">Good</text>
+    </g>
+    <!-- Live GPS Tracking Map Card -->
+    <g id="LiveMapCard" transform="translate(0, 120)">
+      <rect x="0" y="0" width="760" height="420" rx="10" fill="url(#mapGrad)" stroke="#334155" stroke-width="1"/>
+      
+      <!-- Card Header -->
+      <text x="20" y="32" class="text-title">Live GPS Bus Tracker</text>
+      <text x="20" y="52" class="text-dim">Real-time telemetry from Colombo, Kandy, Galle expressways</text>
+      
+      <rect x="580" y="18" width="160" height="32" rx="6" fill="#0f172a" stroke="#334155" stroke-width="1"/>
+      <text x="660" y="38" font-size="12" fill="#94a3b8" text-anchor="middle">Filter: All Active (42) ▾</text>
+
+      <!-- Simulated Vector Map Elements -->
+      <g id="MapVectorElements" opacity="0.6">
+        <!-- Roads/Expressway Paths -->
+        <path d="M 50 350 Q 200 200, 380 260 T 700 120" stroke="#38bdf8" stroke-width="4" fill="none" stroke-dasharray="6 4"/>
+        <path d="M 120 400 Q 250 320, 480 340 T 720 280" stroke="#64748b" stroke-width="3" fill="none"/>
+        <path d="M 380 260 Q 420 180, 560 140" stroke="#38bdf8" stroke-width="3" fill="none"/>
+        
+        <!-- Waypoint Halts -->
+        <circle cx="50" cy="350" r="6" fill="#ffffff" stroke="#3b82f6" stroke-width="3"/>
+        <text x="50" y="375" font-size="11" fill="#f8fafc" text-anchor="middle">Colombo Central</text>
+
+        <circle cx="380" cy="260" r="6" fill="#ffffff" stroke="#3b82f6" stroke-width="3"/>
+        <text x="380" y="285" font-size="11" fill="#f8fafc" text-anchor="middle">Kadawatha Interchange</text>
+
+        <circle cx="700" cy="120" r="6" fill="#ffffff" stroke="#10b981" stroke-width="3"/>
+        <text x="700" y="145" font-size="11" fill="#f8fafc" text-anchor="middle">Kandy Terminal</text>
+
+        <!-- Bus GPS Pins on Map -->
+        <!-- Bus 1 (Normal Moving) -->
+        <g transform="translate(240, 210)">
+          <circle cx="0" cy="0" r="16" fill="#3b82f6" fill-opacity="0.3"/>
+          <circle cx="0" cy="0" r="9" fill="#3b82f6"/>
+          <rect x="15" y="-14" width="90" height="28" rx="4" fill="#0f172a" stroke="#3b82f6" stroke-width="1"/>
+          <text x="24" y="4" font-size="11" font-weight="700" fill="#ffffff">ND-4892 (68 km/h)</text>
+        </g>
+
+        <!-- Bus 2 (Delayed) -->
+        <g transform="translate(540, 180)">
+          <circle cx="0" cy="0" r="16" fill="#f59e0b" fill-opacity="0.3"/>
+          <circle cx="0" cy="0" r="9" fill="#f59e0b"/>
+          <rect x="15" y="-14" width="85" height="28" rx="4" fill="#0f172a" stroke="#f59e0b" stroke-width="1"/>
+          <text x="24" y="4" font-size="11" font-weight="700" fill="#f59e0b">WP-8821 (+8m)</text>
+        </g>
+      </g>
+
+      <!-- Map Overlay Mini Stats -->
+      <rect x="20" y="340" width="720" height="60" rx="8" fill="#1e293b" fill-opacity="0.9" stroke="#334155" stroke-width="1"/>
+      <text x="40" y="365" font-size="12" class="text-bold" fill="#f8fafc">Live Route: EX-01 (Southern Expressway)</text>
+      <text x="40" y="385" font-size="11" fill="#94a3b8">14 Buses en-route • 0 Incidents • Optimal Traffic Speed: 82 km/h</text>
+      <rect x="610" y="352" width="115" height="34" rx="6" fill="#3b82f6"/>
+      <text x="667" y="373" class="btn-lbl">Full Map View ↗</text>
+    </g>
+    <!-- Right Panel: Alerts & Critical Actions -->
+    <g id="DashboardAlertsPanel" transform="translate(780, 120)">
+      <rect x="0" y="0" width="380" height="420" rx="10" fill="#1e293b" stroke="#334155" stroke-width="1"/>
+      <text x="20" y="32" class="text-title">Operational Alerts</text>
+      <text x="20" y="52" class="text-dim">4 unresolved alerts require attention</text>
+
+      <!-- Alert 1 -->
+      <rect x="16" y="70" width="348" height="74" rx="8" fill="#0f172a" stroke="#ef4444" stroke-width="1"/>
+      <circle cx="36" cy="95" r="10" fill="#ef4444" fill-opacity="0.2"/>
+      <text x="36" y="100" font-size="12" font-weight="700" fill="#ef4444" text-anchor="middle">!</text>
+      <text x="56" y="93" font-size="13" font-weight="700" fill="#f8fafc">Trip Delay Alert (Route 17)</text>
+      <text x="56" y="110" font-size="11" fill="#94a3b8">Bus ND-4892 running 15 mins behind schedule</text>
+      <text x="56" y="128" font-size="10" fill="#ef4444">Reported 4 mins ago • Driver: S. Perera</text>
+
+      <!-- Alert 2 -->
+      <rect x="16" y="154" width="348" height="74" rx="8" fill="#0f172a" stroke="#f59e0b" stroke-width="1"/>
+      <circle cx="36" cy="179" r="10" fill="#f59e0b" fill-opacity="0.2"/>
+      <text x="36" y="184" font-size="12" font-weight="700" fill="#f59e0b" text-anchor="middle">⚠</text>
+      <text x="56" y="177" font-size="13" font-weight="700" fill="#f8fafc">License Expiry Notification</text>
+      <text x="56" y="194" font-size="11" fill="#94a3b8">Driver K. Bandara heavy vehicle license expires in 3 days</text>
+      <text x="56" y="212" font-size="10" fill="#f59e0b">Action: Send SMS Notification</text>
+
+      <!-- Alert 3 -->
+      <rect x="16" y="238" width="348" height="74" rx="8" fill="#0f172a" stroke="#3b82f6" stroke-width="1"/>
+      <circle cx="36" cy="263" r="10" fill="#3b82f6" fill-opacity="0.2"/>
+      <text x="36" y="268" font-size="12" font-weight="700" fill="#3b82f6" text-anchor="middle">i</text>
+      <text x="56" y="261" font-size="13" font-weight="700" fill="#f8fafc">Scheduled Maintenance Due</text>
+      <text x="56" y="278" font-size="11" fill="#94a3b8">Bus NC-2041 crossed 10,000 km threshold</text>
+      <text x="56" y="296" font-size="10" fill="#60a5fa">Service Depot: Colombo Fort</text>
+
+      <!-- Quick Dispatch Button -->
+      <rect x="16" y="340" width="348" height="44" rx="8" fill="#3b82f6"/>
+      <text x="190" y="367" class="btn-lbl">+ Quick Dispatch Emergency Bus</text>
+    </g>
+    <!-- Bottom Table: Live Trips Tracker -->
+    <g id="DashboardLiveTripsTable" transform="translate(0, 560)">
+      <rect x="0" y="0" width="1160" height="230" rx="10" fill="#1e293b" stroke="#334155" stroke-width="1"/>
+      <text x="20" y="32" class="text-title">Active Dispatched Trips</text>
+      <text x="20" y="50" class="text-dim">Real-time status of schedules in progress</text>
+      
+      <!-- Table Headers -->
+      <rect x="16" y="65" width="1128" height="32" rx="4" fill="#0f172a"/>
+      <text x="30" y="85" class="tbl-head">Trip ID</text>
+      <text x="140" y="85" class="tbl-head">Route Name</text>
+      <text x="340" y="85" class="tbl-head">Bus Reg</text>
+      <text x="480" y="85" class="tbl-head">Assigned Driver</text>
+      <text x="660" y="85" class="tbl-head">Departure / ETA</text>
+      <text x="840" y="85" class="tbl-head">Occupancy</text>
+      <text x="1000" y="85" class="tbl-head">Status</text>
+
+      <!-- Row 1 -->
+      <rect x="16" y="105" width="1128" height="36" fill="none"/>
+      <text x="30" y="128" class="tbl-cell text-bold">TRP-9021</text>
+      <text x="140" y="128" class="tbl-cell">Colombo ➔ Kandy (Intercity)</text>
+      <text x="340" y="128" class="tbl-cell">ND-4892 (Luxury AC)</text>
+      <text x="480" y="128" class="tbl-cell">Sunil Perera</text>
+      <text x="660" y="128" class="tbl-cell">09:30 AM ➔ 12:45 PM</text>
+      <text x="840" y="128" class="tbl-cell">48/52 (92%)</text>
+      <rect x="995" y="112" width="75" height="22" rx="11" fill="#10b981" fill-opacity="0.2"/>
+      <text x="1032" y="127" class="badge-txt" fill="#10b981">On Route</text>
+
+      <!-- Row 2 -->
+      <line x1="16" y1="145" x2="1144" y2="145" stroke="#334155" stroke-width="1"/>
+      <text x="30" y="168" class="tbl-cell text-bold">TRP-9022</text>
+      <text x="140" y="168" class="tbl-cell">Colombo ➔ Galle (Expressway)</text>
+      <text x="340" y="168" class="tbl-cell">WP-8821 (Super Luxury)</text>
+      <text x="480" y="168" class="tbl-cell">K. G. Bandara</text>
+      <text x="660" y="168" class="tbl-cell">10:00 AM ➔ 11:30 AM</text>
+      <text x="840" y="168" class="tbl-cell">54/54 (100%)</text>
+      <rect x="995" y="152" width="75" height="22" rx="11" fill="#f59e0b" fill-opacity="0.2"/>
+      <text x="1032" y="167" class="badge-txt" fill="#f59e0b">Delayed</text>
+
+      <!-- Row 3 -->
+      <line x1="16" y1="185" x2="1144" y2="185" stroke="#334155" stroke-width="1"/>
+      <text x="30" y="208" class="tbl-cell text-bold">TRP-9023</text>
+      <text x="140" y="208" class="tbl-cell">Maharagama ➔ Matara (E01)</text>
+      <text x="340" y="208" class="tbl-cell">NB-1104 (Semi-Luxury)</text>
+      <text x="480" y="208" class="tbl-cell">Nimal Jayasinghe</text>
+      <text x="660" y="208" class="tbl-cell">10:15 AM ➔ 12:00 PM</text>
+      <text x="840" y="208" class="tbl-cell">42/48 (87%)</text>
+      <rect x="995" y="192" width="75" height="22" rx="11" fill="#3b82f6" fill-opacity="0.2"/>
+      <text x="1032" y="207" class="badge-txt" fill="#3b82f6">Boarding</text>
+    </g>
+  </g>
+</g>
+<!-- ======================================================== -->
+<!-- Driver Management System -->
+<!-- ======================================================== -->
+<g id="Screen-2-Drivers" transform="translate(1620, 260)">
+  <!-- Screen Outer Frame & Border -->
+  <rect x="0" y="-50" width="1440" height="40" fill="none"/>
+  <text x="0" y="-28" class="screen-tag">WIRE-02 / UI WIREFRAME</text>
+  <text x="140" y="-28" class="screen-heading">Driver Management System</text>
+  <text x="1440" y="-28" class="screen-desc" text-anchor="end">Driver Records, Licenses, Performance, Duty Status & Verification</text>
+
+  <!-- Screen Surface Frame -->
+  <rect x="0" y="0" width="1440" height="920" rx="12" fill="#0f172a" stroke="#334155" stroke-width="2"/>
+  
+  <!-- Sidebar -->
+  <g id="Screen-2-Drivers-Sidebar">
+    <rect x="0" y="0" width="220" height="920" fill="#1e293b"/>
+<line x1="220" y1="0" x2="220" y2="920" stroke="#334155" stroke-width="1"/>
+<rect x="20" y="24" width="32" height="32" rx="8" fill="#3b82f6"/>
+<text x="36" y="46" font-size="16" font-weight="800" fill="#ffffff" text-anchor="middle">RR</text>
+<text x="64" y="42" font-size="16" font-weight="700" fill="#f8fafc">Rapid Route</text>
+<text x="64" y="54" font-size="10" font-weight="500" fill="#60a5fa">ADMIN SUITE</text>
+<line x1="20" y1="72" x2="200" y2="72" stroke="#334155" stroke-width="1"/>
+<circle cx="28" cy="96" r="3" fill="#64748b"/>
+<text x="44" y="100" class="nav-label">Dashboard</text>
+<rect x="12" y="122" width="196" height="38" rx="8" fill="#3b82f6" fill-opacity="0.2" stroke="#3b82f6" stroke-width="1"/>
+<circle cx="28" cy="140" r="4" fill="#3b82f6"/>
+<text x="44" y="144" class="nav-label-active">Drivers</text>
+<circle cx="28" cy="184" r="3" fill="#64748b"/>
+<text x="44" y="188" class="nav-label">Fleet</text>
+<circle cx="28" cy="228" r="3" fill="#64748b"/>
+<text x="44" y="232" class="nav-label">Routes</text>
+<circle cx="28" cy="272" r="3" fill="#64748b"/>
+<text x="44" y="276" class="nav-label">Schedules</text>
+<circle cx="28" cy="316" r="3" fill="#64748b"/>
+<text x="44" y="320" class="nav-label">Bookings</text>
+<circle cx="28" cy="360" r="3" fill="#64748b"/>
+<text x="44" y="364" class="nav-label">Finance</text>
+<circle cx="28" cy="404" r="3" fill="#64748b"/>
+<text x="44" y="408" class="nav-label">System</text>
+<line x1="20" y1="850" x2="200" y2="850" stroke="#334155" stroke-width="1"/>
+<circle cx="38" cy="884" r="18" fill="#3b82f6"/>
+<text x="38" y="889" font-size="12" font-weight="700" fill="#ffffff" text-anchor="middle">AD</text>
+<text x="66" y="878" font-size="13" font-weight="600" fill="#f8fafc">Admin User</text>
+<text x="66" y="892" font-size="11" fill="#10b981">● Super Admin</text>
+  </g>
+
+  <!-- Header -->
+  <g id="Screen-2-Drivers-Header">
+    <rect x="220" y="0" width="1220" height="70" fill="#1e293b"/>
+<line x1="220" y1="70" x2="1440" y2="70" stroke="#334155" stroke-width="1"/>
+<text x="250" y="38" class="text-title">Driver Management System</text>
+<text x="250" y="55" class="text-dim">Driver Records, Licenses, Performance, Duty Status & Verification</text>
+<rect x="880" y="16" width="280" height="38" rx="8" fill="#0f172a" stroke="#334155" stroke-width="1"/>
+<circle cx="900" cy="35" r="5" stroke="#64748b" stroke-width="1.5" fill="none"/>
+<line x1="904" y1="39" x2="909" y2="44" stroke="#64748b" stroke-width="1.5"/>
+<text x="920" y="39" font-size="12" fill="#64748b">Search anything (Routes, IDs)...</text>
+<rect x="1180" y="18" width="105" height="34" rx="17" fill="#10b981" fill-opacity="0.15" stroke="#10b981" stroke-width="1"/>
+<circle cx="1194" cy="35" r="4" fill="#10b981"/>
+<text x="1206" y="39" font-size="11" font-weight="700" fill="#10b981">LIVE API</text>
+<rect x="1300" y="18" width="34" height="34" rx="8" fill="#0f172a" stroke="#334155" stroke-width="1"/>
+<circle cx="1317" cy="33" r="6" fill="none" stroke="#94a3b8" stroke-width="1.5"/>
+<circle cx="1322" cy="26" r="3.5" fill="#ef4444"/>
+<rect x="1345" y="18" width="34" height="34" rx="8" fill="#0f172a" stroke="#334155" stroke-width="1"/>
+<circle cx="1362" cy="35" r="5" fill="none" stroke="#94a3b8" stroke-width="1.5"/>
+  </g>
+
+  <!-- Main Content Body -->
+  <g id="Screen-2-Drivers-Content" transform="translate(240, 90)">
+
+    <!-- Top Action Bar -->
+    <g id="DriversActionBar">
+      <rect x="0" y="0" width="340" height="40" rx="8" fill="#1e293b" stroke="#334155" stroke-width="1"/>
+      <text x="20" y="25" font-size="13" fill="#64748b">Filter by Driver Status (Active, Off-Duty, Suspended)...</text>
+      
+      <rect x="360" y="0" width="180" height="40" rx="8" fill="#1e293b" stroke="#334155" stroke-width="1"/>
+      <text x="380" y="25" font-size="13" fill="#94a3b8">Sort: Rating (High) ▾</text>
+
+      <rect x="980" y="0" width="180" height="40" rx="8" fill="#3b82f6"/>
+      <text x="1070" y="25" class="btn-lbl">+ Add New Driver</text>
+    </g>
+
+    <!-- Driver Cards Grid & Details View -->
+    <g id="DriversGrid" transform="translate(0, 60)">
+      <!-- Driver Card 1 -->
+      <g transform="translate(0, 0)">
+        <rect x="0" y="0" width="360" height="230" rx="10" fill="#1e293b" stroke="#334155" stroke-width="1"/>
+        <circle cx="45" cy="45" r="25" fill="#0f172a" stroke="#3b82f6" stroke-width="2"/>
+        <text x="45" y="52" font-size="16" font-weight="700" fill="#60a5fa" text-anchor="middle">SP</text>
+        <text x="85" y="40" class="text-title">Sunil Perera</text>
+        <text x="85" y="56" class="text-dim">ID: DRV-0012 • 8 Yrs Exp</text>
+        <rect x="270" y="24" width="70" height="22" rx="11" fill="#10b981" fill-opacity="0.2"/>
+        <text x="305" y="39" class="badge-txt" fill="#10b981">On Duty</text>
+
+        <line x1="20" y1="85" x2="340" y2="85" stroke="#334155" stroke-width="1"/>
+        <text x="20" y="110" font-size="12" fill="#94a3b8">Heavy Vehicle License:</text>
+        <text x="340" y="110" font-size="12" class="text-white text-bold" text-anchor="end">B-7749102 (Valid)</text>
+
+        <text x="20" y="135" font-size="12" fill="#94a3b8">Assigned Bus:</text>
+        <text x="340" y="135" font-size="12" class="text-white text-bold" text-anchor="end">ND-4892 (Volvo B11R)</text>
+
+        <text x="20" y="160" font-size="12" fill="#94a3b8">Safety Score / Rating:</text>
+        <text x="340" y="160" font-size="12" class="text-bold" fill="#f59e0b" text-anchor="end">★ 4.9 / 5.0 (312 Trips)</text>
+
+        <rect x="20" y="180" width="150" height="34" rx="6" fill="#0f172a" stroke="#334155" stroke-width="1"/>
+        <text x="95" y="202" class="btn-outline-lbl">View Documents</text>
+        <rect x="180" y="180" width="160" height="34" rx="6" fill="#3b82f6" fill-opacity="0.2" stroke="#3b82f6" stroke-width="1"/>
+        <text x="260" y="202" font-size="12" font-weight="600" fill="#60a5fa" text-anchor="middle">Assign Schedule</text>
+      </g>
+
+      <!-- Driver Card 2 -->
+      <g transform="translate(400, 0)">
+        <rect x="0" y="0" width="360" height="230" rx="10" fill="#1e293b" stroke="#334155" stroke-width="1"/>
+        <circle cx="45" cy="45" r="25" fill="#0f172a" stroke="#f59e0b" stroke-width="2"/>
+        <text x="45" y="52" font-size="16" font-weight="700" fill="#f59e0b" text-anchor="middle">KB</text>
+        <text x="85" y="40" class="text-title">K. G. Bandara</text>
+        <text x="85" y="56" class="text-dim">ID: DRV-0015 • 5 Yrs Exp</text>
+        <rect x="270" y="24" width="70" height="22" rx="11" fill="#f59e0b" fill-opacity="0.2"/>
+        <text x="305" y="39" class="badge-txt" fill="#f59e0b">Resting</text>
+
+        <line x1="20" y1="85" x2="340" y2="85" stroke="#334155" stroke-width="1"/>
+        <text x="20" y="110" font-size="12" fill="#94a3b8">Heavy Vehicle License:</text>
+        <text x="340" y="110" font-size="12" class="text-bold" fill="#ef4444" text-anchor="end">Expires in 3 Days ⚠</text>
+
+        <text x="20" y="135" font-size="12" fill="#94a3b8">Assigned Bus:</text>
+        <text x="340" y="135" font-size="12" class="text-white text-bold" text-anchor="end">WP-8821 (Scania Touring)</text>
+
+        <text x="20" y="160" font-size="12" fill="#94a3b8">Safety Score / Rating:</text>
+        <text x="340" y="160" font-size="12" class="text-bold" fill="#f59e0b" text-anchor="end">★ 4.7 / 5.0 (214 Trips)</text>
+
+        <rect x="20" y="180" width="150" height="34" rx="6" fill="#0f172a" stroke="#334155" stroke-width="1"/>
+        <text x="95" y="202" class="btn-outline-lbl">View Documents</text>
+        <rect x="180" y="180" width="160" height="34" rx="6" fill="#0f172a" stroke="#334155" stroke-width="1"/>
+        <text x="260" y="202" class="btn-outline-lbl">Duty Toggle</text>
+      </g>
+
+      <!-- Driver Card 3 -->
+      <g transform="translate(800, 0)">
+        <rect x="0" y="0" width="360" height="230" rx="10" fill="#1e293b" stroke="#334155" stroke-width="1"/>
+        <circle cx="45" cy="45" r="25" fill="#0f172a" stroke="#3b82f6" stroke-width="2"/>
+        <text x="45" y="52" font-size="16" font-weight="700" fill="#60a5fa" text-anchor="middle">NJ</text>
+        <text x="85" y="40" class="text-title">Nimal Jayasinghe</text>
+        <text x="85" y="56" class="text-dim">ID: DRV-0019 • 12 Yrs Exp</text>
+        <rect x="270" y="24" width="70" height="22" rx="11" fill="#10b981" fill-opacity="0.2"/>
+        <text x="305" y="39" class="badge-txt" fill="#10b981">On Duty</text>
+
+        <line x1="20" y1="85" x2="340" y2="85" stroke="#334155" stroke-width="1"/>
+        <text x="20" y="110" font-size="12" fill="#94a3b8">Heavy Vehicle License:</text>
+        <text x="340" y="110" font-size="12" class="text-white text-bold" text-anchor="end">B-3829011 (Valid)</text>
+
+        <text x="20" y="135" font-size="12" fill="#94a3b8">Assigned Bus:</text>
+        <text x="340" y="135" font-size="12" class="text-white text-bold" text-anchor="end">NB-1104 (Ashok Leyland)</text>
+
+        <text x="20" y="160" font-size="12" fill="#94a3b8">Safety Score / Rating:</text>
+        <text x="340" y="160" font-size="12" class="text-bold" fill="#f59e0b" text-anchor="end">★ 4.95 / 5.0 (640 Trips)</text>
+
+        <rect x="20" y="180" width="150" height="34" rx="6" fill="#0f172a" stroke="#334155" stroke-width="1"/>
+        <text x="95" y="202" class="btn-outline-lbl">View Documents</text>
+        <rect x="180" y="180" width="160" height="34" rx="6" fill="#3b82f6" fill-opacity="0.2" stroke="#3b82f6" stroke-width="1"/>
+        <text x="260" y="202" font-size="12" font-weight="600" fill="#60a5fa" text-anchor="middle">Assign Schedule</text>
+      </g>
+    </g>
+
+    <!-- Bottom: Driver Verification & Documents Modal Sub-panel -->
+    <g id="DriverVerificationSubpanel" transform="translate(0, 310)">
+      <rect x="0" y="0" width="1160" height="470" rx="10" fill="#1e293b" stroke="#334155" stroke-width="1"/>
+      <text x="24" y="36" class="text-title">Driver Profile &amp; Compliance Audit (DRV-0012: Sunil Perera)</text>
+      <text x="24" y="56" class="text-dim">Document records, background checks, medical clearances, and trip history</text>
+      
+      <!-- 3 Columns for Driver Details -->
+      <!-- Column 1: Document Vault -->
+      <g transform="translate(24, 80)">
+        <rect x="0" y="0" width="340" height="360" rx="8" fill="#0f172a" stroke="#334155" stroke-width="1"/>
+        <text x="16" y="28" font-size="14" font-weight="700" fill="#f8fafc">Uploaded Documents</text>
+        
+        <!-- Doc 1 -->
+        <rect x="16" y="45" width="308" height="60" rx="6" fill="#1e293b" stroke="#334155" stroke-width="1"/>
+        <text x="30" y="70" font-size="13" font-weight="600" fill="#f8fafc">Heavy Vehicle Driving License</text>
+        <text x="30" y="90" font-size="11" fill="#10b981">✓ Verified • Exp: 2028-11-20</text>
+        <text x="310" y="80" font-size="12" fill="#60a5fa" text-anchor="end">View ↗</text>
+
+        <!-- Doc 2 -->
+        <rect x="16" y="115" width="308" height="60" rx="6" fill="#1e293b" stroke="#334155" stroke-width="1"/>
+        <text x="30" y="140" font-size="13" font-weight="600" fill="#f8fafc">Annual Medical Certificate</text>
+        <text x="30" y="160" font-size="11" fill="#10b981">✓ Cleared • Dr. Fernando</text>
+        <text x="310" y="150" font-size="12" fill="#60a5fa" text-anchor="end">View ↗</text>
+
+        <!-- Doc 3 -->
+        <rect x="16" y="185" width="308" height="60" rx="6" fill="#1e293b" stroke="#334155" stroke-width="1"/>
+        <text x="30" y="210" font-size="13" font-weight="600" fill="#f8fafc">Police Background Clearance</text>
+        <text x="30" y="230" font-size="11" fill="#10b981">✓ No Violations Recorded</text>
+        <text x="310" y="220" font-size="12" fill="#60a5fa" text-anchor="end">View ↗</text>
+
+        <!-- Upload More -->
+        <rect x="16" y="295" width="308" height="42" rx="6" fill="#3b82f6" fill-opacity="0.1" stroke="#3b82f6" stroke-width="1"/>
+        <text x="170" y="321" font-size="12" font-weight="600" fill="#60a5fa" text-anchor="middle">+ Upload Additional Document</text>
+      </g>
+
+      <!-- Column 2: Recent Trips Performed -->
+      <g transform="translate(390, 80)">
+        <rect x="0" y="0" width="420" height="360" rx="8" fill="#0f172a" stroke="#334155" stroke-width="1"/>
+        <text x="16" y="28" font-size="14" font-weight="700" fill="#f8fafc">Recent Duty Logs (Last 7 Days)</text>
+
+        <rect x="16" y="45" width="388" height="50" rx="6" fill="#1e293b"/>
+        <text x="28" y="70" font-size="12" class="text-white text-bold">TRP-8901 • Colombo ➔ Kandy</text>
+        <text x="28" y="86" font-size="11" fill="#64748b">2026-08-27 • On Time (100% On-schedule)</text>
+        <text x="390" y="75" font-size="12" font-weight="700" fill="#10b981" text-anchor="end">5.0 ★</text>
+
+        <rect x="16" y="105" width="388" height="50" rx="6" fill="#1e293b"/>
+        <text x="28" y="130" font-size="12" class="text-white text-bold">TRP-8840 • Kandy ➔ Colombo</text>
+        <text x="28" y="146" font-size="11" fill="#64748b">2026-08-26 • 6 mins delay (Traffic)</text>
+        <text x="390" y="135" font-size="12" font-weight="700" fill="#10b981" text-anchor="end">4.8 ★</text>
+
+        <rect x="16" y="165" width="388" height="50" rx="6" fill="#1e293b"/>
+        <text x="28" y="190" font-size="12" class="text-white text-bold">TRP-8711 • Colombo ➔ Galle</text>
+        <text x="28" y="206" font-size="11" fill="#64748b">2026-08-25 • Express run</text>
+        <text x="390" y="195" font-size="12" font-weight="700" fill="#10b981" text-anchor="end">5.0 ★</text>
+      </g>
+
+      <!-- Column 3: Performance Metrics & Actions -->
+      <g transform="translate(834, 80)">
+        <rect x="0" y="0" width="300" height="360" rx="8" fill="#0f172a" stroke="#334155" stroke-width="1"/>
+        <text x="16" y="28" font-size="14" font-weight="700" fill="#f8fafc">Driver Metrics</text>
+
+        <text x="16" y="65" font-size="12" fill="#94a3b8">Total Distance Driven:</text>
+        <text x="284" y="65" font-size="13" class="text-white text-bold" text-anchor="end">48,290 km</text>
+
+        <text x="16" y="95" font-size="12" fill="#94a3b8">Fuel Efficiency Rating:</text>
+        <text x="284" y="95" font-size="13" class="text-bold" fill="#10b981" text-anchor="end">4.2 km/L (Top 5%)</text>
+
+        <text x="16" y="125" font-size="12" fill="#94a3b8">Passenger Commendations:</text>
+        <text x="284" y="125" font-size="13" class="text-white text-bold" text-anchor="end">48 Reviews</text>
+
+        <rect x="16" y="190" width="268" height="42" rx="6" fill="#3b82f6"/>
+        <text x="150" y="216" class="btn-lbl">Schedule Next Shift</text>
+
+        <rect x="16" y="245" width="268" height="42" rx="6" fill="#ef4444" fill-opacity="0.1" stroke="#ef4444" stroke-width="1"/>
+        <text x="150" y="271" font-size="12" font-weight="600" fill="#ef4444" text-anchor="middle">Suspend / Rest Driver</text>
+      </g>
+    </g>
+  </g>
+</g>
+<!-- ======================================================== -->
+<!-- Fleet & Vehicle Inventory -->
+<!-- ======================================================== -->
+<g id="Screen-3-Fleet" transform="translate(3160, 260)">
+  <!-- Screen Outer Frame & Border -->
+  <rect x="0" y="-50" width="1440" height="40" fill="none"/>
+  <text x="0" y="-28" class="screen-tag">WIRE-03 / UI WIREFRAME</text>
+  <text x="140" y="-28" class="screen-heading">Fleet & Vehicle Inventory</text>
+  <text x="1440" y="-28" class="screen-desc" text-anchor="end">Buses, Seating Capacity, Maintenance Logs & Driver Assignment</text>
+
+  <!-- Screen Surface Frame -->
+  <rect x="0" y="0" width="1440" height="920" rx="12" fill="#0f172a" stroke="#334155" stroke-width="2"/>
+  
+  <!-- Sidebar -->
+  <g id="Screen-3-Fleet-Sidebar">
+    <rect x="0" y="0" width="220" height="920" fill="#1e293b"/>
+<line x1="220" y1="0" x2="220" y2="920" stroke="#334155" stroke-width="1"/>
+<rect x="20" y="24" width="32" height="32" rx="8" fill="#3b82f6"/>
+<text x="36" y="46" font-size="16" font-weight="800" fill="#ffffff" text-anchor="middle">RR</text>
+<text x="64" y="42" font-size="16" font-weight="700" fill="#f8fafc">Rapid Route</text>
+<text x="64" y="54" font-size="10" font-weight="500" fill="#60a5fa">ADMIN SUITE</text>
+<line x1="20" y1="72" x2="200" y2="72" stroke="#334155" stroke-width="1"/>
+<circle cx="28" cy="96" r="3" fill="#64748b"/>
+<text x="44" y="100" class="nav-label">Dashboard</text>
+<circle cx="28" cy="140" r="3" fill="#64748b"/>
+<text x="44" y="144" class="nav-label">Drivers</text>
+<rect x="12" y="166" width="196" height="38" rx="8" fill="#3b82f6" fill-opacity="0.2" stroke="#3b82f6" stroke-width="1"/>
+<circle cx="28" cy="184" r="4" fill="#3b82f6"/>
+<text x="44" y="188" class="nav-label-active">Fleet</text>
+<circle cx="28" cy="228" r="3" fill="#64748b"/>
+<text x="44" y="232" class="nav-label">Routes</text>
+<circle cx="28" cy="272" r="3" fill="#64748b"/>
+<text x="44" y="276" class="nav-label">Schedules</text>
+<circle cx="28" cy="316" r="3" fill="#64748b"/>
+<text x="44" y="320" class="nav-label">Bookings</text>
+<circle cx="28" cy="360" r="3" fill="#64748b"/>
+<text x="44" y="364" class="nav-label">Finance</text>
+<circle cx="28" cy="404" r="3" fill="#64748b"/>
+<text x="44" y="408" class="nav-label">System</text>
+<line x1="20" y1="850" x2="200" y2="850" stroke="#334155" stroke-width="1"/>
+<circle cx="38" cy="884" r="18" fill="#3b82f6"/>
+<text x="38" y="889" font-size="12" font-weight="700" fill="#ffffff" text-anchor="middle">AD</text>
+<text x="66" y="878" font-size="13" font-weight="600" fill="#f8fafc">Admin User</text>
+<text x="66" y="892" font-size="11" fill="#10b981">● Super Admin</text>
+  </g>
+
+  <!-- Header -->
+  <g id="Screen-3-Fleet-Header">
+    <rect x="220" y="0" width="1220" height="70" fill="#1e293b"/>
+<line x1="220" y1="70" x2="1440" y2="70" stroke="#334155" stroke-width="1"/>
+<text x="250" y="38" class="text-title">Fleet & Vehicle Inventory</text>
+<text x="250" y="55" class="text-dim">Buses, Seating Capacity, Maintenance Logs & Driver Assignment</text>
+<rect x="880" y="16" width="280" height="38" rx="8" fill="#0f172a" stroke="#334155" stroke-width="1"/>
+<circle cx="900" cy="35" r="5" stroke="#64748b" stroke-width="1.5" fill="none"/>
+<line x1="904" y1="39" x2="909" y2="44" stroke="#64748b" stroke-width="1.5"/>
+<text x="920" y="39" font-size="12" fill="#64748b">Search anything (Routes, IDs)...</text>
+<rect x="1180" y="18" width="105" height="34" rx="17" fill="#10b981" fill-opacity="0.15" stroke="#10b981" stroke-width="1"/>
+<circle cx="1194" cy="35" r="4" fill="#10b981"/>
+<text x="1206" y="39" font-size="11" font-weight="700" fill="#10b981">LIVE API</text>
+<rect x="1300" y="18" width="34" height="34" rx="8" fill="#0f172a" stroke="#334155" stroke-width="1"/>
+<circle cx="1317" cy="33" r="6" fill="none" stroke="#94a3b8" stroke-width="1.5"/>
+<circle cx="1322" cy="26" r="3.5" fill="#ef4444"/>
+<rect x="1345" y="18" width="34" height="34" rx="8" fill="#0f172a" stroke="#334155" stroke-width="1"/>
+<circle cx="1362" cy="35" r="5" fill="none" stroke="#94a3b8" stroke-width="1.5"/>
+  </g>
+
+  <!-- Main Content Body -->
+  <g id="Screen-3-Fleet-Content" transform="translate(240, 90)">
+
+    <!-- Fleet KPIs -->
+    <g id="FleetKPIs">
+      <rect x="0" y="0" width="275" height="85" rx="8" fill="#1e293b" stroke="#334155" stroke-width="1"/>
+      <text x="16" y="28" class="kpi-lbl">Total Bus Fleet</text>
+      <text x="16" y="62" class="kpi-num">56 Buses</text>
+      <text x="250" y="62" font-size="12" fill="#60a5fa" text-anchor="end">48 Active</text>
+
+      <rect x="295" y="0" width="275" height="85" rx="8" fill="#1e293b" stroke="#334155" stroke-width="1"/>
+      <text x="311" y="28" class="kpi-lbl">In Maintenance</text>
+      <text x="311" y="62" class="kpi-num" fill="#f59e0b">5 Buses</text>
+      <text x="545" y="62" font-size="12" fill="#f59e0b" text-anchor="end">Depot 1 &amp; 3</text>
+
+      <rect x="590" y="0" width="275" height="85" rx="8" fill="#1e293b" stroke="#334155" stroke-width="1"/>
+      <text x="606" y="28" class="kpi-lbl">Total Seating Capacity</text>
+      <text x="606" y="62" class="kpi-num">2,840 Seats</text>
+      <text x="840" y="62" font-size="12" fill="#10b981" text-anchor="end">88% Utilized</text>
+
+      <rect x="885" y="0" width="275" height="85" rx="8" fill="#1e293b" stroke="#334155" stroke-width="1"/>
+      <text x="901" y="28" class="kpi-lbl">Fitness Certificate</text>
+      <text x="901" y="62" class="kpi-num" fill="#10b981">100%</text>
+      <text x="1135" y="62" font-size="12" fill="#10b981" text-anchor="end">Compliant</text>
+    </g>
+
+    <!-- Fleet Inventory Table -->
+    <g id="FleetInventoryTable" transform="translate(0, 105)">
+      <rect x="0" y="0" width="1160" height="680" rx="10" fill="#1e293b" stroke="#334155" stroke-width="1"/>
+      
+      <!-- Filter Bar -->
+      <rect x="20" y="20" width="260" height="38" rx="6" fill="#0f172a" stroke="#334155" stroke-width="1"/>
+      <text x="35" y="44" font-size="12" fill="#64748b">Search Registration (e.g. ND-4892)...</text>
+      
+      <rect x="290" y="20" width="150" height="38" rx="6" fill="#0f172a" stroke="#334155" stroke-width="1"/>
+      <text x="310" y="44" font-size="12" fill="#94a3b8">Type: Luxury AC ▾</text>
+
+      <rect x="960" y="20" width="180" height="38" rx="6" fill="#3b82f6"/>
+      <text x="1050" y="44" class="btn-lbl">+ Register New Bus</text>
+
+      <!-- Table Header -->
+      <rect x="20" y="75" width="1120" height="36" rx="4" fill="#0f172a"/>
+      <text x="35" y="98" class="tbl-head">Vehicle Reg #</text>
+      <text x="180" y="98" class="tbl-head">Model &amp; Make</text>
+      <text x="350" y="98" class="tbl-head">Seating Plan</text>
+      <text x="490" y="98" class="tbl-head">Status</text>
+      <text x="630" y="98" class="tbl-head">Mileage</text>
+      <text x="760" y="98" class="tbl-head">Last Service</text>
+      <text x="910" y="98" class="tbl-head">Assigned Driver</text>
+      <text x="1080" y="98" class="tbl-head" text-anchor="end">Actions</text>
+
+      <!-- Bus Rows -->
+      <!-- Row 1 -->
+      <rect x="20" y="120" width="1120" height="50" fill="none"/>
+      <text x="35" y="150" class="tbl-cell text-bold">ND-4892</text>
+      <text x="180" y="150" class="tbl-cell">Volvo 9400 B11R (2023)</text>
+      <text x="350" y="150" class="tbl-cell">52 Seats (2x2 Luxury)</text>
+      <rect x="485" y="134" width="75" height="22" rx="11" fill="#10b981" fill-opacity="0.2"/>
+      <text x="522" y="149" class="badge-txt" fill="#10b981">In Service</text>
+      <text x="630" y="150" class="tbl-cell">142,500 km</text>
+      <text x="760" y="150" class="tbl-cell">2026-08-10</text>
+      <text x="910" y="150" class="tbl-cell">Sunil Perera</text>
+      <rect x="1020" y="132" width="100" height="28" rx="6" fill="#0f172a" stroke="#334155" stroke-width="1"/>
+      <text x="1070" y="150" class="btn-outline-lbl">Manage ▾</text>
+
+      <!-- Row 2 -->
+      <line x1="20" y1="180" x2="1140" y2="180" stroke="#334155" stroke-width="1"/>
+      <text x="35" y="210" class="tbl-cell text-bold">WP-8821</text>
+      <text x="180" y="210" class="tbl-cell">Scania Touring HD (2024)</text>
+      <text x="350" y="210" class="tbl-cell">54 Seats (2x2 AC)</text>
+      <rect x="485" y="194" width="75" height="22" rx="11" fill="#10b981" fill-opacity="0.2"/>
+      <text x="522" y="209" class="badge-txt" fill="#10b981">In Service</text>
+      <text x="630" y="210" class="tbl-cell">88,200 km</text>
+      <text x="760" y="210" class="tbl-cell">2026-08-18</text>
+      <text x="910" y="210" class="tbl-cell">K. G. Bandara</text>
+      <rect x="1020" y="192" width="100" height="28" rx="6" fill="#0f172a" stroke="#334155" stroke-width="1"/>
+      <text x="1070" y="210" class="btn-outline-lbl">Manage ▾</text>
+
+      <!-- Row 3 (Maintenance) -->
+      <line x1="20" y1="240" x2="1140" y2="240" stroke="#334155" stroke-width="1"/>
+      <text x="35" y="270" class="tbl-cell text-bold">NC-2041</text>
+      <text x="180" y="270" class="tbl-cell">Yutong ZK6122 (2022)</text>
+      <text x="350" y="270" class="tbl-cell">45 Seats (2x2 Semi)</text>
+      <rect x="485" y="254" width="100" height="22" rx="11" fill="#f59e0b" fill-opacity="0.2"/>
+      <text x="535" y="269" class="badge-txt" fill="#f59e0b">Maintenance</text>
+      <text x="630" y="270" class="tbl-cell">210,000 km</text>
+      <text x="760" y="270" class="tbl-cell text-bold" fill="#ef4444">Overdue ⚠</text>
+      <text x="910" y="270" class="tbl-cell" fill="#64748b">Unassigned</text>
+      <rect x="1020" y="252" width="100" height="28" rx="6" fill="#0f172a" stroke="#334155" stroke-width="1"/>
+      <text x="1070" y="270" class="btn-outline-lbl">Manage ▾</text>
+
+      <!-- Subpanel inside Fleet: Maintenance Log Preview -->
+      <g transform="translate(20, 310)">
+        <rect x="0" y="0" width="1120" height="340" rx="8" fill="#0f172a" stroke="#334155" stroke-width="1"/>
+        <text x="20" y="32" class="text-title">Active Maintenance Work Orders &amp; Health Diagnostics</text>
+        
+        <rect x="20" y="55" width="340" height="260" rx="6" fill="#1e293b" stroke="#334155" stroke-width="1"/>
+        <text x="36" y="85" font-size="14" font-weight="700" fill="#f8fafc">Brake System Overhaul</text>
+        <text x="36" y="105" font-size="12" fill="#94a3b8">Bus: NC-2041 • Colombo Central Workshop</text>
+        <text x="36" y="130" font-size="12" fill="#64748b">Status: In Progress (Brake pad replacement)</text>
+        <text x="36" y="155" font-size="12" fill="#f59e0b">Estimated Completion: Today 06:00 PM</text>
+        <text x="36" y="180" font-size="12" fill="#f8fafc">Lead Mechanic: M. Senarath</text>
+        <rect x="36" y="245" width="308" height="36" rx="6" fill="#10b981" fill-opacity="0.2" stroke="#10b981" stroke-width="1"/>
+        <text x="190" y="268" font-size="12" font-weight="600" fill="#10b981" text-anchor="middle">Mark as Service Complete</text>
+
+        <rect x="380" y="55" width="340" height="260" rx="6" fill="#1e293b" stroke="#334155" stroke-width="1"/>
+        <text x="396" y="85" font-size="14" font-weight="700" fill="#f8fafc">Engine AC Unit Servicing</text>
+        <text x="396" y="105" font-size="12" fill="#94a3b8">Bus: NB-8890 • Kandy Depot</text>
+        <text x="396" y="130" font-size="12" fill="#64748b">Status: Scheduled (Coolant refilling)</text>
+        <text x="396" y="155" font-size="12" fill="#60a5fa">Scheduled Date: 2026-08-30</text>
+        <text x="396" y="180" font-size="12" fill="#f8fafc">Lead Mechanic: K. Dissanayake</text>
+        <rect x="396" y="245" width="308" height="36" rx="6" fill="#0f172a" stroke="#334155" stroke-width="1"/>
+        <text x="550" y="268" class="btn-outline-lbl">Reschedule Service</text>
+
+        <rect x="740" y="55" width="360" height="260" rx="6" fill="#1e293b" stroke="#334155" stroke-width="1"/>
+        <text x="756" y="85" font-size="14" font-weight="700" fill="#f8fafc">Fleet Telemetry Diagnostics</text>
+        <text x="756" y="115" font-size="12" fill="#94a3b8">Average Fleet Fuel Efficiency:</text>
+        <text x="1080" y="115" font-size="13" class="text-white text-bold" text-anchor="end">4.6 km/L</text>
+        <text x="756" y="145" font-size="12" fill="#94a3b8">Buses with Tire Pressure Alert:</text>
+        <text x="1080" y="145" font-size="13" class="text-bold" fill="#10b981" text-anchor="end">0 Buses</text>
+        <text x="756" y="175" font-size="12" fill="#94a3b8">Upcoming Services this Month:</text>
+        <text x="1080" y="175" font-size="13" class="text-bold" fill="#60a5fa" text-anchor="end">6 Buses</text>
+      </g>
+    </g>
+  </g>
+</g>
+<!-- ======================================================== -->
+<!-- Routes & Halts Configuration -->
+<!-- ======================================================== -->
+<g id="Screen-4-Routes" transform="translate(4700, 260)">
+  <!-- Screen Outer Frame & Border -->
+  <rect x="0" y="-50" width="1440" height="40" fill="none"/>
+  <text x="0" y="-28" class="screen-tag">WIRE-04 / UI WIREFRAME</text>
+  <text x="140" y="-28" class="screen-heading">Routes & Halts Configuration</text>
+  <text x="1440" y="-28" class="screen-desc" text-anchor="end">Transit Lines, Geographic Waypoints, Fare Stages & Sequence Map</text>
+
+  <!-- Screen Surface Frame -->
+  <rect x="0" y="0" width="1440" height="920" rx="12" fill="#0f172a" stroke="#334155" stroke-width="2"/>
+  
+  <!-- Sidebar -->
+  <g id="Screen-4-Routes-Sidebar">
+    <rect x="0" y="0" width="220" height="920" fill="#1e293b"/>
+<line x1="220" y1="0" x2="220" y2="920" stroke="#334155" stroke-width="1"/>
+<rect x="20" y="24" width="32" height="32" rx="8" fill="#3b82f6"/>
+<text x="36" y="46" font-size="16" font-weight="800" fill="#ffffff" text-anchor="middle">RR</text>
+<text x="64" y="42" font-size="16" font-weight="700" fill="#f8fafc">Rapid Route</text>
+<text x="64" y="54" font-size="10" font-weight="500" fill="#60a5fa">ADMIN SUITE</text>
+<line x1="20" y1="72" x2="200" y2="72" stroke="#334155" stroke-width="1"/>
+<circle cx="28" cy="96" r="3" fill="#64748b"/>
+<text x="44" y="100" class="nav-label">Dashboard</text>
+<circle cx="28" cy="140" r="3" fill="#64748b"/>
+<text x="44" y="144" class="nav-label">Drivers</text>
+<circle cx="28" cy="184" r="3" fill="#64748b"/>
+<text x="44" y="188" class="nav-label">Fleet</text>
+<rect x="12" y="210" width="196" height="38" rx="8" fill="#3b82f6" fill-opacity="0.2" stroke="#3b82f6" stroke-width="1"/>
+<circle cx="28" cy="228" r="4" fill="#3b82f6"/>
+<text x="44" y="232" class="nav-label-active">Routes</text>
+<circle cx="28" cy="272" r="3" fill="#64748b"/>
+<text x="44" y="276" class="nav-label">Schedules</text>
+<circle cx="28" cy="316" r="3" fill="#64748b"/>
+<text x="44" y="320" class="nav-label">Bookings</text>
+<circle cx="28" cy="360" r="3" fill="#64748b"/>
+<text x="44" y="364" class="nav-label">Finance</text>
+<circle cx="28" cy="404" r="3" fill="#64748b"/>
+<text x="44" y="408" class="nav-label">System</text>
+<line x1="20" y1="850" x2="200" y2="850" stroke="#334155" stroke-width="1"/>
+<circle cx="38" cy="884" r="18" fill="#3b82f6"/>
+<text x="38" y="889" font-size="12" font-weight="700" fill="#ffffff" text-anchor="middle">AD</text>
+<text x="66" y="878" font-size="13" font-weight="600" fill="#f8fafc">Admin User</text>
+<text x="66" y="892" font-size="11" fill="#10b981">● Super Admin</text>
+  </g>
+
+  <!-- Header -->
+  <g id="Screen-4-Routes-Header">
+    <rect x="220" y="0" width="1220" height="70" fill="#1e293b"/>
+<line x1="220" y1="70" x2="1440" y2="70" stroke="#334155" stroke-width="1"/>
+<text x="250" y="38" class="text-title">Routes & Halts Configuration</text>
+<text x="250" y="55" class="text-dim">Transit Lines, Geographic Waypoints, Fare Stages & Sequence Map</text>
+<rect x="880" y="16" width="280" height="38" rx="8" fill="#0f172a" stroke="#334155" stroke-width="1"/>
+<circle cx="900" cy="35" r="5" stroke="#64748b" stroke-width="1.5" fill="none"/>
+<line x1="904" y1="39" x2="909" y2="44" stroke="#64748b" stroke-width="1.5"/>
+<text x="920" y="39" font-size="12" fill="#64748b">Search anything (Routes, IDs)...</text>
+<rect x="1180" y="18" width="105" height="34" rx="17" fill="#10b981" fill-opacity="0.15" stroke="#10b981" stroke-width="1"/>
+<circle cx="1194" cy="35" r="4" fill="#10b981"/>
+<text x="1206" y="39" font-size="11" font-weight="700" fill="#10b981">LIVE API</text>
+<rect x="1300" y="18" width="34" height="34" rx="8" fill="#0f172a" stroke="#334155" stroke-width="1"/>
+<circle cx="1317" cy="33" r="6" fill="none" stroke="#94a3b8" stroke-width="1.5"/>
+<circle cx="1322" cy="26" r="3.5" fill="#ef4444"/>
+<rect x="1345" y="18" width="34" height="34" rx="8" fill="#0f172a" stroke="#334155" stroke-width="1"/>
+<circle cx="1362" cy="35" r="5" fill="none" stroke="#94a3b8" stroke-width="1.5"/>
+  </g>
+
+  <!-- Main Content Body -->
+  <g id="Screen-4-Routes-Content" transform="translate(240, 90)">
+
+    <!-- Routes Master & Halt Sequence View -->
+    <g id="RoutesMasterView">
+      <!-- Left: Route List -->
+      <g transform="translate(0, 0)">
+        <rect x="0" y="0" width="460" height="780" rx="10" fill="#1e293b" stroke="#334155" stroke-width="1"/>
+        <text x="20" y="32" class="text-title">Transit Routes Directory</text>
+        <text x="20" y="50" class="text-dim">12 Active expressway &amp; highway routes</text>
+        
+        <rect x="20" y="70" width="420" height="38" rx="6" fill="#0f172a" stroke="#334155" stroke-width="1"/>
+        <text x="35" y="94" font-size="12" fill="#64748b">Search Route Number or Stop...</text>
+
+        <!-- Route Card 1 (Active Selected) -->
+        <rect x="20" y="125" width="420" height="110" rx="8" fill="#3b82f6" fill-opacity="0.15" stroke="#3b82f6" stroke-width="1.5"/>
+        <text x="35" y="152" font-size="14" font-weight="700" fill="#f8fafc">Route 01 • Colombo ➔ Kandy</text>
+        <text x="35" y="172" font-size="12" fill="#94a3b8">Distance: 115 km • Avg Duration: 3h 15m</text>
+        <text x="35" y="195" font-size="12" class="text-bold" fill="#60a5fa">8 Halts Configured • Base Fare: LKR 650</text>
+        <rect x="360" y="140" width="65" height="22" rx="11" fill="#10b981" fill-opacity="0.2"/>
+        <text x="392" y="155" class="badge-txt" fill="#10b981">Active</text>
+
+        <!-- Route Card 2 -->
+        <rect x="20" y="250" width="420" height="110" rx="8" fill="#0f172a" stroke="#334155" stroke-width="1"/>
+        <text x="35" y="277" font-size="14" font-weight="700" fill="#f8fafc">Route EX-01 • Colombo ➔ Galle (E01)</text>
+        <text x="35" y="297" font-size="12" fill="#94a3b8">Distance: 120 km • Avg Duration: 1h 30m</text>
+        <text x="35" y="320" font-size="12" class="text-bold" fill="#94a3b8">4 Express Halts • Base Fare: LKR 950</text>
+        <rect x="360" y="265" width="65" height="22" rx="11" fill="#10b981" fill-opacity="0.2"/>
+        <text x="392" y="280" class="badge-txt" fill="#10b981">Active</text>
+
+        <!-- Route Card 3 -->
+        <rect x="20" y="375" width="420" height="110" rx="8" fill="#0f172a" stroke="#334155" stroke-width="1"/>
+        <text x="35" y="402" font-size="14" font-weight="700" fill="#f8fafc">Route EX-02 • Maharagama ➔ Matara</text>
+        <text x="35" y="422" font-size="12" fill="#94a3b8">Distance: 145 km • Avg Duration: 1h 50m</text>
+        <text x="35" y="445" font-size="12" class="text-bold" fill="#94a3b8">5 Express Halts • Base Fare: LKR 1,150</text>
+        <rect x="360" y="390" width="65" height="22" rx="11" fill="#10b981" fill-opacity="0.2"/>
+        <text x="392" y="405" class="badge-txt" fill="#10b981">Active</text>
+
+        <rect x="20" y="710" width="420" height="44" rx="8" fill="#3b82f6"/>
+        <text x="230" y="737" class="btn-lbl">+ Create New Route</text>
+      </g>
+
+      <!-- Right: Halt Sequence & Geographic Waypoints -->
+      <g transform="translate(490, 0)">
+        <rect x="0" y="0" width="670" height="780" rx="10" fill="#1e293b" stroke="#334155" stroke-width="1"/>
+        <text x="24" y="32" class="text-title">Halt Timeline: Colombo ➔ Kandy (Route 01)</text>
+        <text x="24" y="52" class="text-dim">Drag-and-drop waypoint sequence, departure delays, and fare stages</text>
+
+        <!-- Timeline vertical track -->
+        <line x1="60" y1="90" x2="60" y2="680" stroke="#3b82f6" stroke-width="3"/>
+
+        <!-- Halt 1 -->
+        <g transform="translate(45, 90)">
+          <circle cx="15" cy="15" r="10" fill="#3b82f6" stroke="#ffffff" stroke-width="2"/>
+          <text x="45" y="15" font-size="14" font-weight="700" fill="#f8fafc">1. Colombo Bastian Mawatha (Terminal)</text>
+          <text x="45" y="32" font-size="12" fill="#94a3b8">Stage 0 • Km: 0.0 • Dep Time: 00:00 • Base: LKR 0</text>
+        </g>
+
+        <!-- Halt 2 -->
+        <g transform="translate(45, 170)">
+          <circle cx="15" cy="15" r="8" fill="#0f172a" stroke="#3b82f6" stroke-width="2"/>
+          <text x="45" y="15" font-size="14" font-weight="600" fill="#f8fafc">2. Peliyagoda Junction</text>
+          <text x="45" y="32" font-size="12" fill="#94a3b8">Stage 1 • Km: 6.8 • +15 mins • Fare: LKR 80</text>
+        </g>
+
+        <!-- Halt 3 -->
+        <g transform="translate(45, 250)">
+          <circle cx="15" cy="15" r="8" fill="#0f172a" stroke="#3b82f6" stroke-width="2"/>
+          <text x="45" y="15" font-size="14" font-weight="600" fill="#f8fafc">3. Kadawatha Interchange</text>
+          <text x="45" y="32" font-size="12" fill="#94a3b8">Stage 2 • Km: 16.2 • +30 mins • Fare: LKR 150</text>
+        </g>
+
+        <!-- Halt 4 -->
+        <g transform="translate(45, 330)">
+          <circle cx="15" cy="15" r="8" fill="#0f172a" stroke="#3b82f6" stroke-width="2"/>
+          <text x="45" y="15" font-size="14" font-weight="600" fill="#f8fafc">4. Nittambuwa Town</text>
+          <text x="45" y="32" font-size="12" fill="#94a3b8">Stage 3 • Km: 38.5 • +1h 05m • Fare: LKR 280</text>
+        </g>
+
+        <!-- Halt 5 -->
+        <g transform="translate(45, 410)">
+          <circle cx="15" cy="15" r="8" fill="#0f172a" stroke="#3b82f6" stroke-width="2"/>
+          <text x="45" y="15" font-size="14" font-weight="600" fill="#f8fafc">5. Warakapola Rest Stop</text>
+          <text x="45" y="32" font-size="12" fill="#94a3b8">Stage 4 • Km: 54.0 • +1h 35m • Fare: LKR 360 (10 min rest)</text>
+        </g>
+
+        <!-- Halt 6 -->
+        <g transform="translate(45, 490)">
+          <circle cx="15" cy="15" r="8" fill="#0f172a" stroke="#3b82f6" stroke-width="2"/>
+          <text x="45" y="15" font-size="14" font-weight="600" fill="#f8fafc">6. Kegalle Central</text>
+          <text x="45" y="32" font-size="12" fill="#94a3b8">Stage 5 • Km: 78.4 • +2h 15m • Fare: LKR 480</text>
+        </g>
+
+        <!-- Halt 7 -->
+        <g transform="translate(45, 570)">
+          <circle cx="15" cy="15" r="8" fill="#0f172a" stroke="#3b82f6" stroke-width="2"/>
+          <text x="45" y="15" font-size="14" font-weight="600" fill="#f8fafc">7. Peradeniya Botanical Junction</text>
+          <text x="45" y="32" font-size="12" fill="#94a3b8">Stage 6 • Km: 108.0 • +2h 55m • Fare: LKR 600</text>
+        </g>
+
+        <!-- Halt 8 (Destination) -->
+        <g transform="translate(45, 650)">
+          <circle cx="15" cy="15" r="10" fill="#10b981" stroke="#ffffff" stroke-width="2"/>
+          <text x="45" y="15" font-size="14" font-weight="700" fill="#f8fafc">8. Kandy Goodshed Bus Stand (Terminal)</text>
+          <text x="45" y="32" font-size="12" fill="#10b981">Stage 7 • Km: 115.0 • +3h 15m • Final Fare: LKR 650</text>
+        </g>
+
+        <rect x="470" y="710" width="180" height="44" rx="8" fill="#3b82f6"/>
+        <text x="560" y="737" class="btn-lbl">+ Insert Halt Stage</text>
+      </g>
+    </g>
+  </g>
+</g>
+<!-- ======================================================== -->
+<!-- Schedules & Trip Dispatch -->
+<!-- ======================================================== -->
+<g id="Screen-5-Schedules" transform="translate(80, 1280)">
+  <!-- Screen Outer Frame & Border -->
+  <rect x="0" y="-50" width="1440" height="40" fill="none"/>
+  <text x="0" y="-28" class="screen-tag">WIRE-05 / UI WIREFRAME</text>
+  <text x="140" y="-28" class="screen-heading">Schedules & Trip Dispatch</text>
+  <text x="1440" y="-28" class="screen-desc" text-anchor="end">Timetables, Daily Trips, Real-Time Occupancy & Departure Control</text>
+
+  <!-- Screen Surface Frame -->
+  <rect x="0" y="0" width="1440" height="920" rx="12" fill="#0f172a" stroke="#334155" stroke-width="2"/>
+  
+  <!-- Sidebar -->
+  <g id="Screen-5-Schedules-Sidebar">
+    <rect x="0" y="0" width="220" height="920" fill="#1e293b"/>
+<line x1="220" y1="0" x2="220" y2="920" stroke="#334155" stroke-width="1"/>
+<rect x="20" y="24" width="32" height="32" rx="8" fill="#3b82f6"/>
+<text x="36" y="46" font-size="16" font-weight="800" fill="#ffffff" text-anchor="middle">RR</text>
+<text x="64" y="42" font-size="16" font-weight="700" fill="#f8fafc">Rapid Route</text>
+<text x="64" y="54" font-size="10" font-weight="500" fill="#60a5fa">ADMIN SUITE</text>
+<line x1="20" y1="72" x2="200" y2="72" stroke="#334155" stroke-width="1"/>
+<circle cx="28" cy="96" r="3" fill="#64748b"/>
+<text x="44" y="100" class="nav-label">Dashboard</text>
+<circle cx="28" cy="140" r="3" fill="#64748b"/>
+<text x="44" y="144" class="nav-label">Drivers</text>
+<circle cx="28" cy="184" r="3" fill="#64748b"/>
+<text x="44" y="188" class="nav-label">Fleet</text>
+<circle cx="28" cy="228" r="3" fill="#64748b"/>
+<text x="44" y="232" class="nav-label">Routes</text>
+<rect x="12" y="254" width="196" height="38" rx="8" fill="#3b82f6" fill-opacity="0.2" stroke="#3b82f6" stroke-width="1"/>
+<circle cx="28" cy="272" r="4" fill="#3b82f6"/>
+<text x="44" y="276" class="nav-label-active">Schedules</text>
+<circle cx="28" cy="316" r="3" fill="#64748b"/>
+<text x="44" y="320" class="nav-label">Bookings</text>
+<circle cx="28" cy="360" r="3" fill="#64748b"/>
+<text x="44" y="364" class="nav-label">Finance</text>
+<circle cx="28" cy="404" r="3" fill="#64748b"/>
+<text x="44" y="408" class="nav-label">System</text>
+<line x1="20" y1="850" x2="200" y2="850" stroke="#334155" stroke-width="1"/>
+<circle cx="38" cy="884" r="18" fill="#3b82f6"/>
+<text x="38" y="889" font-size="12" font-weight="700" fill="#ffffff" text-anchor="middle">AD</text>
+<text x="66" y="878" font-size="13" font-weight="600" fill="#f8fafc">Admin User</text>
+<text x="66" y="892" font-size="11" fill="#10b981">● Super Admin</text>
+  </g>
+
+  <!-- Header -->
+  <g id="Screen-5-Schedules-Header">
+    <rect x="220" y="0" width="1220" height="70" fill="#1e293b"/>
+<line x1="220" y1="70" x2="1440" y2="70" stroke="#334155" stroke-width="1"/>
+<text x="250" y="38" class="text-title">Schedules & Trip Dispatch</text>
+<text x="250" y="55" class="text-dim">Timetables, Daily Trips, Real-Time Occupancy & Departure Control</text>
+<rect x="880" y="16" width="280" height="38" rx="8" fill="#0f172a" stroke="#334155" stroke-width="1"/>
+<circle cx="900" cy="35" r="5" stroke="#64748b" stroke-width="1.5" fill="none"/>
+<line x1="904" y1="39" x2="909" y2="44" stroke="#64748b" stroke-width="1.5"/>
+<text x="920" y="39" font-size="12" fill="#64748b">Search anything (Routes, IDs)...</text>
+<rect x="1180" y="18" width="105" height="34" rx="17" fill="#10b981" fill-opacity="0.15" stroke="#10b981" stroke-width="1"/>
+<circle cx="1194" cy="35" r="4" fill="#10b981"/>
+<text x="1206" y="39" font-size="11" font-weight="700" fill="#10b981">LIVE API</text>
+<rect x="1300" y="18" width="34" height="34" rx="8" fill="#0f172a" stroke="#334155" stroke-width="1"/>
+<circle cx="1317" cy="33" r="6" fill="none" stroke="#94a3b8" stroke-width="1.5"/>
+<circle cx="1322" cy="26" r="3.5" fill="#ef4444"/>
+<rect x="1345" y="18" width="34" height="34" rx="8" fill="#0f172a" stroke="#334155" stroke-width="1"/>
+<circle cx="1362" cy="35" r="5" fill="none" stroke="#94a3b8" stroke-width="1.5"/>
+  </g>
+
+  <!-- Main Content Body -->
+  <g id="Screen-5-Schedules-Content" transform="translate(240, 90)">
+
+    <!-- Schedules Timetable Management -->
+    <g id="SchedulesTimetable">
+      <!-- Top Calendar & Date Selector Strip -->
+      <g transform="translate(0, 0)">
+        <rect x="0" y="0" width="1160" height="65" rx="10" fill="#1e293b" stroke="#334155" stroke-width="1"/>
+        <text x="24" y="38" font-size="14" font-weight="700" fill="#f8fafc">Schedule Date:</text>
+        <rect x="140" y="14" width="220" height="38" rx="6" fill="#0f172a" stroke="#334155" stroke-width="1"/>
+        <text x="160" y="38" font-size="13" class="text-white text-bold">📅 Today: 28 Aug 2026 ▾</text>
+
+        <!-- Day Tabs -->
+        <rect x="380" y="14" width="80" height="38" rx="6" fill="#0f172a"/>
+        <text x="420" y="38" font-size="12" fill="#94a3b8" text-anchor="middle">Mon 25</text>
+
+        <rect x="470" y="14" width="80" height="38" rx="6" fill="#0f172a"/>
+        <text x="510" y="38" font-size="12" fill="#94a3b8" text-anchor="middle">Tue 26</text>
+
+        <rect x="560" y="14" width="80" height="38" rx="6" fill="#0f172a"/>
+        <text x="600" y="38" font-size="12" fill="#94a3b8" text-anchor="middle">Wed 27</text>
+
+        <rect x="650" y="14" width="90" height="38" rx="6" fill="#3b82f6"/>
+        <text x="695" y="38" font-size="12" font-weight="700" fill="#ffffff" text-anchor="middle">Thu 28 (Today)</text>
+
+        <rect x="750" y="14" width="80" height="38" rx="6" fill="#0f172a"/>
+        <text x="790" y="38" font-size="12" fill="#94a3b8" text-anchor="middle">Fri 29</text>
+
+        <rect x="960" y="14" width="180" height="38" rx="6" fill="#3b82f6"/>
+        <text x="1050" y="38" class="btn-lbl">+ Add Schedule Plan</text>
+      </g>
+
+      <!-- Schedules Grid -->
+      <g transform="translate(0, 85)">
+        <rect x="0" y="0" width="1160" height="700" rx="10" fill="#1e293b" stroke="#334155" stroke-width="1"/>
+        
+        <!-- Table Header -->
+        <rect x="20" y="20" width="1120" height="36" rx="4" fill="#0f172a"/>
+        <text x="35" y="44" class="tbl-head">Departure</text>
+        <text x="140" y="44" class="tbl-head">Route &amp; Destination</text>
+        <text x="360" y="44" class="tbl-head">Bus Reg &amp; Type</text>
+        <text x="560" y="44" class="tbl-head">Assigned Driver</text>
+        <text x="760" y="44" class="tbl-head">Seat Booking Progress</text>
+        <text x="960" y="44" class="tbl-head">Trip Status</text>
+        <text x="1080" y="44" class="tbl-head" text-anchor="end">Actions</text>
+
+        <!-- Schedule Item 1 -->
+        <rect x="20" y="70" width="1120" height="60" fill="none"/>
+        <text x="35" y="98" font-size="15" font-weight="700" fill="#60a5fa">06:30 AM</text>
+        <text x="35" y="116" font-size="11" fill="#64748b">ETA: 09:45 AM</text>
+        <text x="140" y="98" class="tbl-cell text-bold">Colombo ➔ Kandy (Express)</text>
+        <text x="140" y="116" font-size="11" fill="#94a3b8">Route 01 • Regular Daily</text>
+        <text x="360" y="98" class="tbl-cell">ND-4892 (Volvo B11R)</text>
+        <text x="360" y="116" font-size="11" fill="#64748b">52 Total Seats • AC</text>
+        <text x="560" y="98" class="tbl-cell">Sunil Perera</text>
+        <text x="560" y="116" font-size="11" fill="#10b981">Confirmed Available</text>
+        
+        <!-- Occupancy Bar -->
+        <rect x="760" y="88" width="150" height="10" rx="5" fill="#0f172a"/>
+        <rect x="760" y="88" width="140" height="10" rx="5" fill="#10b981"/>
+        <text x="760" y="114" font-size="11" fill="#94a3b8">48 / 52 Seats Booked (92%)</text>
+        
+        <rect x="955" y="84" width="75" height="22" rx="11" fill="#10b981" fill-opacity="0.2"/>
+        <text x="992" y="99" class="badge-txt" fill="#10b981">Completed</text>
+        <text x="1100" y="99" font-size="14" fill="#94a3b8" text-anchor="end">⋯</text>
+
+        <!-- Schedule Item 2 -->
+        <line x1="20" y1="140" x2="1140" y2="140" stroke="#334155" stroke-width="1"/>
+        <text x="35" y="168" font-size="15" font-weight="700" fill="#60a5fa">08:00 AM</text>
+        <text x="35" y="186" font-size="11" fill="#64748b">ETA: 09:30 AM</text>
+        <text x="140" y="168" class="tbl-cell text-bold">Colombo ➔ Galle (E01)</text>
+        <text x="140" y="186" font-size="11" fill="#94a3b8">Route EX-01 • Southern Express</text>
+        <text x="360" y="168" class="tbl-cell">WP-8821 (Scania Touring)</text>
+        <text x="360" y="186" font-size="11" fill="#64748b">54 Total Seats • Super Luxury</text>
+        <text x="560" y="168" class="tbl-cell">K. G. Bandara</text>
+        <text x="560" y="186" font-size="11" fill="#10b981">Confirmed Available</text>
+        
+        <!-- Occupancy Bar -->
+        <rect x="760" y="158" width="150" height="10" rx="5" fill="#0f172a"/>
+        <rect x="760" y="158" width="150" height="10" rx="5" fill="#ef4444"/>
+        <text x="760" y="184" font-size="11" fill="#ef4444">54 / 54 Sold Out (100%)</text>
+        
+        <rect x="955" y="154" width="75" height="22" rx="11" fill="#10b981" fill-opacity="0.2"/>
+        <text x="992" y="169" class="badge-txt" fill="#10b981">On Road</text>
+        <text x="1100" y="169" font-size="14" fill="#94a3b8" text-anchor="end">⋯</text>
+
+        <!-- Schedule Item 3 -->
+        <line x1="20" y1="210" x2="1140" y2="210" stroke="#334155" stroke-width="1"/>
+        <text x="35" y="238" font-size="15" font-weight="700" fill="#60a5fa">10:30 AM</text>
+        <text x="35" y="256" font-size="11" fill="#64748b">ETA: 01:45 PM</text>
+        <text x="140" y="238" class="tbl-cell text-bold">Colombo ➔ Kandy (Intercity)</text>
+        <text x="140" y="256" font-size="11" fill="#94a3b8">Route 01 • Regular Daily</text>
+        <text x="360" y="238" class="tbl-cell">NB-1104 (Ashok Leyland)</text>
+        <text x="360" y="256" font-size="11" fill="#64748b">48 Total Seats • Semi-Luxury</text>
+        <text x="560" y="238" class="tbl-cell">Nimal Jayasinghe</text>
+        <text x="560" y="256" font-size="11" fill="#10b981">Confirmed Available</text>
+        
+        <!-- Occupancy Bar -->
+        <rect x="760" y="228" width="150" height="10" rx="5" fill="#0f172a"/>
+        <rect x="760" y="228" width="100" height="10" rx="5" fill="#3b82f6"/>
+        <text x="760" y="254" font-size="11" fill="#94a3b8">32 / 48 Seats Booked (66%)</text>
+        
+        <rect x="955" y="224" width="75" height="22" rx="11" fill="#3b82f6" fill-opacity="0.2"/>
+        <text x="992" y="239" class="badge-txt" fill="#3b82f6">Boarding</text>
+        <text x="1100" y="239" font-size="14" fill="#94a3b8" text-anchor="end">⋯</text>
+      </g>
+    </g>
+  </g>
+</g>
+<!-- ======================================================== -->
+<!-- Bookings & Interactive Seat Map -->
+<!-- ======================================================== -->
+<g id="Screen-6-Bookings" transform="translate(1620, 1280)">
+  <!-- Screen Outer Frame & Border -->
+  <rect x="0" y="-50" width="1440" height="40" fill="none"/>
+  <text x="0" y="-28" class="screen-tag">WIRE-06 / UI WIREFRAME</text>
+  <text x="140" y="-28" class="screen-heading">Bookings & Interactive Seat Map</text>
+  <text x="1440" y="-28" class="screen-desc" text-anchor="end">Passenger Reservations, 2x2 Bus Seat Grid & Ticket Lifecycle</text>
+
+  <!-- Screen Surface Frame -->
+  <rect x="0" y="0" width="1440" height="920" rx="12" fill="#0f172a" stroke="#334155" stroke-width="2"/>
+  
+  <!-- Sidebar -->
+  <g id="Screen-6-Bookings-Sidebar">
+    <rect x="0" y="0" width="220" height="920" fill="#1e293b"/>
+<line x1="220" y1="0" x2="220" y2="920" stroke="#334155" stroke-width="1"/>
+<rect x="20" y="24" width="32" height="32" rx="8" fill="#3b82f6"/>
+<text x="36" y="46" font-size="16" font-weight="800" fill="#ffffff" text-anchor="middle">RR</text>
+<text x="64" y="42" font-size="16" font-weight="700" fill="#f8fafc">Rapid Route</text>
+<text x="64" y="54" font-size="10" font-weight="500" fill="#60a5fa">ADMIN SUITE</text>
+<line x1="20" y1="72" x2="200" y2="72" stroke="#334155" stroke-width="1"/>
+<circle cx="28" cy="96" r="3" fill="#64748b"/>
+<text x="44" y="100" class="nav-label">Dashboard</text>
+<circle cx="28" cy="140" r="3" fill="#64748b"/>
+<text x="44" y="144" class="nav-label">Drivers</text>
+<circle cx="28" cy="184" r="3" fill="#64748b"/>
+<text x="44" y="188" class="nav-label">Fleet</text>
+<circle cx="28" cy="228" r="3" fill="#64748b"/>
+<text x="44" y="232" class="nav-label">Routes</text>
+<circle cx="28" cy="272" r="3" fill="#64748b"/>
+<text x="44" y="276" class="nav-label">Schedules</text>
+<rect x="12" y="298" width="196" height="38" rx="8" fill="#3b82f6" fill-opacity="0.2" stroke="#3b82f6" stroke-width="1"/>
+<circle cx="28" cy="316" r="4" fill="#3b82f6"/>
+<text x="44" y="320" class="nav-label-active">Bookings</text>
+<circle cx="28" cy="360" r="3" fill="#64748b"/>
+<text x="44" y="364" class="nav-label">Finance</text>
+<circle cx="28" cy="404" r="3" fill="#64748b"/>
+<text x="44" y="408" class="nav-label">System</text>
+<line x1="20" y1="850" x2="200" y2="850" stroke="#334155" stroke-width="1"/>
+<circle cx="38" cy="884" r="18" fill="#3b82f6"/>
+<text x="38" y="889" font-size="12" font-weight="700" fill="#ffffff" text-anchor="middle">AD</text>
+<text x="66" y="878" font-size="13" font-weight="600" fill="#f8fafc">Admin User</text>
+<text x="66" y="892" font-size="11" fill="#10b981">● Super Admin</text>
+  </g>
+
+  <!-- Header -->
+  <g id="Screen-6-Bookings-Header">
+    <rect x="220" y="0" width="1220" height="70" fill="#1e293b"/>
+<line x1="220" y1="70" x2="1440" y2="70" stroke="#334155" stroke-width="1"/>
+<text x="250" y="38" class="text-title">Bookings & Interactive Seat Map</text>
+<text x="250" y="55" class="text-dim">Passenger Reservations, 2x2 Bus Seat Grid & Ticket Lifecycle</text>
+<rect x="880" y="16" width="280" height="38" rx="8" fill="#0f172a" stroke="#334155" stroke-width="1"/>
+<circle cx="900" cy="35" r="5" stroke="#64748b" stroke-width="1.5" fill="none"/>
+<line x1="904" y1="39" x2="909" y2="44" stroke="#64748b" stroke-width="1.5"/>
+<text x="920" y="39" font-size="12" fill="#64748b">Search anything (Routes, IDs)...</text>
+<rect x="1180" y="18" width="105" height="34" rx="17" fill="#10b981" fill-opacity="0.15" stroke="#10b981" stroke-width="1"/>
+<circle cx="1194" cy="35" r="4" fill="#10b981"/>
+<text x="1206" y="39" font-size="11" font-weight="700" fill="#10b981">LIVE API</text>
+<rect x="1300" y="18" width="34" height="34" rx="8" fill="#0f172a" stroke="#334155" stroke-width="1"/>
+<circle cx="1317" cy="33" r="6" fill="none" stroke="#94a3b8" stroke-width="1.5"/>
+<circle cx="1322" cy="26" r="3.5" fill="#ef4444"/>
+<rect x="1345" y="18" width="34" height="34" rx="8" fill="#0f172a" stroke="#334155" stroke-width="1"/>
+<circle cx="1362" cy="35" r="5" fill="none" stroke="#94a3b8" stroke-width="1.5"/>
+  </g>
+
+  <!-- Main Content Body -->
+  <g id="Screen-6-Bookings-Content" transform="translate(240, 90)">
+
+    <!-- Bookings & Interactive Seat Layout -->
+    <g id="BookingsSeatMapSection">
+      <!-- Left: Recent Bookings Ledger -->
+      <g transform="translate(0, 0)">
+        <rect x="0" y="0" width="680" height="780" rx="10" fill="#1e293b" stroke="#334155" stroke-width="1"/>
+        <text x="20" y="32" class="text-title">Passenger Ticket Bookings</text>
+        <text x="20" y="50" class="text-dim">Search ticket PNR, passenger NIC or phone number</text>
+
+        <rect x="20" y="70" width="400" height="38" rx="6" fill="#0f172a" stroke="#334155" stroke-width="1"/>
+        <text x="35" y="94" font-size="12" fill="#64748b">Search Booking ID (e.g. RR-9041)...</text>
+
+        <!-- Booking Table Header -->
+        <rect x="20" y="125" width="640" height="32" rx="4" fill="#0f172a"/>
+        <text x="30" y="145" class="tbl-head">PNR / ID</text>
+        <text x="130" y="145" class="tbl-head">Passenger</text>
+        <text x="270" y="145" class="tbl-head">Route &amp; Seat</text>
+        <text x="440" y="145" class="tbl-head">Fare Paid</text>
+        <text x="560" y="145" class="tbl-head">Status</text>
+
+        <!-- Row 1 -->
+        <rect x="20" y="165" width="640" height="50" fill="none"/>
+        <text x="30" y="190" class="tbl-cell text-bold">RR-9041</text>
+        <text x="30" y="206" font-size="10" fill="#64748b">2026-08-28 09:12</text>
+        <text x="130" y="190" class="tbl-cell">Kasun Wickramasinghe</text>
+        <text x="130" y="206" font-size="10" fill="#64748b">+94 77 123 4567</text>
+        <text x="270" y="190" class="tbl-cell">Col ➔ Kdy • <tspan fill="#60a5fa" font-weight="700">Seat 12A</tspan></text>
+        <text x="440" y="190" class="tbl-cell text-bold">LKR 650.00</text>
+        <text x="440" y="206" font-size="10" fill="#10b981">Card (Visa)</text>
+        <rect x="555" y="174" width="75" height="22" rx="11" fill="#10b981" fill-opacity="0.2"/>
+        <text x="592" y="189" class="badge-txt" fill="#10b981">Confirmed</text>
+
+        <!-- Row 2 -->
+        <line x1="20" y1="225" x2="660" y2="225" stroke="#334155" stroke-width="1"/>
+        <text x="30" y="250" class="tbl-cell text-bold">RR-9042</text>
+        <text x="30" y="266" font-size="10" fill="#64748b">2026-08-28 09:18</text>
+        <text x="130" y="250" class="tbl-cell">Anusha De Silva</text>
+        <text x="130" y="266" font-size="10" fill="#64748b">+94 71 889 0012</text>
+        <text x="270" y="250" class="tbl-cell">Col ➔ Galle • <tspan fill="#60a5fa" font-weight="700">Seat 04B</tspan></text>
+        <text x="440" y="250" class="tbl-cell text-bold">LKR 950.00</text>
+        <text x="440" y="266" font-size="10" fill="#60a5fa">Genie / QR</text>
+        <rect x="555" y="234" width="75" height="22" rx="11" fill="#10b981" fill-opacity="0.2"/>
+        <text x="592" y="249" class="badge-txt" fill="#10b981">Confirmed</text>
+
+        <!-- Row 3 -->
+        <line x1="20" y1="285" x2="660" y2="285" stroke="#334155" stroke-width="1"/>
+        <text x="30" y="310" class="tbl-cell text-bold">RR-9043</text>
+        <text x="30" y="326" font-size="10" fill="#64748b">2026-08-28 09:25</text>
+        <text x="130" y="310" class="tbl-cell">Malik Razak</text>
+        <text x="130" y="326" font-size="10" fill="#64748b">+94 76 543 2198</text>
+        <text x="270" y="310" class="tbl-cell">Col ➔ Kdy • <tspan fill="#60a5fa" font-weight="700">Seat 14C</tspan></text>
+        <text x="440" y="310" class="tbl-cell text-bold">LKR 650.00</text>
+        <text x="440" y="326" font-size="10" fill="#f59e0b">Pending Auth</text>
+        <rect x="555" y="294" width="75" height="22" rx="11" fill="#f59e0b" fill-opacity="0.2"/>
+        <text x="592" y="309" class="badge-txt" fill="#f59e0b">Pending</text>
+      </g>
+
+      <!-- Right: Interactive 2x2 Bus Seat Layout Wireframe -->
+      <g transform="translate(710, 0)">
+        <rect x="0" y="0" width="450" height="780" rx="10" fill="#1e293b" stroke="#334155" stroke-width="1"/>
+        <text x="20" y="32" class="text-title">Interactive Bus Seat Matrix</text>
+        <text x="20" y="50" class="text-dim">Trip: TRP-9021 • Bus: ND-4892 (Volvo B11R)</text>
+
+        <!-- Seat Legends -->
+        <g transform="translate(20, 70)">
+          <rect x="0" y="0" width="16" height="16" rx="4" fill="#0f172a" stroke="#334155" stroke-width="1"/>
+          <text x="24" y="13" font-size="11" fill="#94a3b8">Available</text>
+
+          <rect x="95" y="0" width="16" height="16" rx="4" fill="#ef4444"/>
+          <text x="119" y="13" font-size="11" fill="#94a3b8">Booked</text>
+
+          <rect x="185" y="0" width="16" height="16" rx="4" fill="#3b82f6"/>
+          <text x="209" y="13" font-size="11" fill="#94a3b8">Selected</text>
+
+          <rect x="275" y="0" width="16" height="16" rx="4" fill="#f59e0b"/>
+          <text x="299" y="13" font-size="11" fill="#94a3b8">Reserved</text>
+        </g>
+
+        <!-- Bus Physical Chassis Container -->
+        <g transform="translate(60, 110)">
+          <rect x="0" y="0" width="330" height="580" rx="30" fill="#0f172a" stroke="#3b82f6" stroke-width="2"/>
+          
+          <!-- Driver Cabin -->
+          <rect x="20" y="20" width="290" height="50" rx="10" fill="#1e293b" stroke="#334155" stroke-width="1"/>
+          <circle cx="50" cy="45" r="14" fill="none" stroke="#94a3b8" stroke-width="3"/>
+          <text x="50" y="50" font-size="11" fill="#94a3b8" text-anchor="middle">☸</text>
+          <text x="80" y="49" font-size="12" font-weight="600" fill="#94a3b8">Driver Cabin</text>
+          
+          <rect x="230" y="30" width="65" height="30" rx="6" fill="#10b981" fill-opacity="0.2"/>
+          <text x="262" y="49" font-size="11" font-weight="700" fill="#10b981" text-anchor="middle">DOOR ⮑</text>
+
+          <!-- 2x2 Seating Grid -->
+          <!-- Row 1 -->
+          <rect x="30" y="90" width="45" height="45" rx="8" fill="#ef4444"/>
+          <text x="52" y="117" font-size="12" font-weight="700" fill="#ffffff" text-anchor="middle">01A</text>
+
+          <rect x="85" y="90" width="45" height="45" rx="8" fill="#ef4444"/>
+          <text x="107" y="117" font-size="12" font-weight="700" fill="#ffffff" text-anchor="middle">01B</text>
+
+          <!-- Aisle Walkway -->
+          <text x="165" y="117" font-size="10" fill="#64748b" text-anchor="middle">AISLE</text>
+
+          <rect x="200" y="90" width="45" height="45" rx="8" fill="#0f172a" stroke="#334155" stroke-width="1"/>
+          <text x="222" y="117" font-size="12" font-weight="700" fill="#f8fafc" text-anchor="middle">01C</text>
+
+          <rect x="255" y="90" width="45" height="45" rx="8" fill="#0f172a" stroke="#334155" stroke-width="1"/>
+          <text x="277" y="117" font-size="12" font-weight="700" fill="#f8fafc" text-anchor="middle">01D</text>
+
+          <!-- Row 2 -->
+          <rect x="30" y="150" width="45" height="45" rx="8" fill="#ef4444"/>
+          <text x="52" y="177" font-size="12" font-weight="700" fill="#ffffff" text-anchor="middle">02A</text>
+
+          <rect x="85" y="150" width="45" height="45" rx="8" fill="#3b82f6"/>
+          <text x="107" y="177" font-size="12" font-weight="700" fill="#ffffff" text-anchor="middle">02B</text>
+
+          <rect x="200" y="150" width="45" height="45" rx="8" fill="#ef4444"/>
+          <text x="222" y="177" font-size="12" font-weight="700" fill="#ffffff" text-anchor="middle">02C</text>
+
+          <rect x="255" y="150" width="45" height="45" rx="8" fill="#0f172a" stroke="#334155" stroke-width="1"/>
+          <text x="277" y="177" font-size="12" font-weight="700" fill="#f8fafc" text-anchor="middle">02D</text>
+
+          <!-- Row 3 -->
+          <rect x="30" y="210" width="45" height="45" rx="8" fill="#f59e0b"/>
+          <text x="52" y="237" font-size="12" font-weight="700" fill="#ffffff" text-anchor="middle">03A</text>
+
+          <rect x="85" y="210" width="45" height="45" rx="8" fill="#0f172a" stroke="#334155" stroke-width="1"/>
+          <text x="107" y="237" font-size="12" font-weight="700" fill="#f8fafc" text-anchor="middle">03B</text>
+
+          <rect x="200" y="210" width="45" height="45" rx="8" fill="#0f172a" stroke="#334155" stroke-width="1"/>
+          <text x="222" y="237" font-size="12" font-weight="700" fill="#f8fafc" text-anchor="middle">03C</text>
+
+          <rect x="255" y="210" width="45" height="45" rx="8" fill="#0f172a" stroke="#334155" stroke-width="1"/>
+          <text x="277" y="237" font-size="12" font-weight="700" fill="#f8fafc" text-anchor="middle">03D</text>
+
+          <!-- Row 4 -->
+          <rect x="30" y="270" width="45" height="45" rx="8" fill="#0f172a" stroke="#334155" stroke-width="1"/>
+          <text x="52" y="297" font-size="12" font-weight="700" fill="#f8fafc" text-anchor="middle">04A</text>
+
+          <rect x="85" y="270" width="45" height="45" rx="8" fill="#ef4444"/>
+          <text x="107" y="297" font-size="12" font-weight="700" fill="#ffffff" text-anchor="middle">04B</text>
+
+          <rect x="200" y="270" width="45" height="45" rx="8" fill="#ef4444"/>
+          <text x="222" y="297" font-size="12" font-weight="700" fill="#ffffff" text-anchor="middle">04C</text>
+
+          <rect x="255" y="270" width="45" height="45" rx="8" fill="#ef4444"/>
+          <text x="277" y="297" font-size="12" font-weight="700" fill="#ffffff" text-anchor="middle">04D</text>
+        </g>
+
+        <!-- Selected Seat Action Overlay -->
+        <rect x="20" y="705" width="410" height="50" rx="8" fill="#3b82f6"/>
+        <text x="225" y="736" class="btn-lbl">Book Selected Seat (02B - LKR 650)</text>
+      </g>
+    </g>
+  </g>
+</g>
+<!-- ======================================================== -->
+<!-- Finance & Revenue Analytics -->
+<!-- ======================================================== -->
+<g id="Screen-7-Finance" transform="translate(3160, 1280)">
+  <!-- Screen Outer Frame & Border -->
+  <rect x="0" y="-50" width="1440" height="40" fill="none"/>
+  <text x="0" y="-28" class="screen-tag">WIRE-07 / UI WIREFRAME</text>
+  <text x="140" y="-28" class="screen-heading">Finance & Revenue Analytics</text>
+  <text x="1440" y="-28" class="screen-desc" text-anchor="end">Gross Income, Dynamic Fare Rules, Payouts & Settlement Logs</text>
+
+  <!-- Screen Surface Frame -->
+  <rect x="0" y="0" width="1440" height="920" rx="12" fill="#0f172a" stroke="#334155" stroke-width="2"/>
+  
+  <!-- Sidebar -->
+  <g id="Screen-7-Finance-Sidebar">
+    <rect x="0" y="0" width="220" height="920" fill="#1e293b"/>
+<line x1="220" y1="0" x2="220" y2="920" stroke="#334155" stroke-width="1"/>
+<rect x="20" y="24" width="32" height="32" rx="8" fill="#3b82f6"/>
+<text x="36" y="46" font-size="16" font-weight="800" fill="#ffffff" text-anchor="middle">RR</text>
+<text x="64" y="42" font-size="16" font-weight="700" fill="#f8fafc">Rapid Route</text>
+<text x="64" y="54" font-size="10" font-weight="500" fill="#60a5fa">ADMIN SUITE</text>
+<line x1="20" y1="72" x2="200" y2="72" stroke="#334155" stroke-width="1"/>
+<circle cx="28" cy="96" r="3" fill="#64748b"/>
+<text x="44" y="100" class="nav-label">Dashboard</text>
+<circle cx="28" cy="140" r="3" fill="#64748b"/>
+<text x="44" y="144" class="nav-label">Drivers</text>
+<circle cx="28" cy="184" r="3" fill="#64748b"/>
+<text x="44" y="188" class="nav-label">Fleet</text>
+<circle cx="28" cy="228" r="3" fill="#64748b"/>
+<text x="44" y="232" class="nav-label">Routes</text>
+<circle cx="28" cy="272" r="3" fill="#64748b"/>
+<text x="44" y="276" class="nav-label">Schedules</text>
+<circle cx="28" cy="316" r="3" fill="#64748b"/>
+<text x="44" y="320" class="nav-label">Bookings</text>
+<rect x="12" y="342" width="196" height="38" rx="8" fill="#3b82f6" fill-opacity="0.2" stroke="#3b82f6" stroke-width="1"/>
+<circle cx="28" cy="360" r="4" fill="#3b82f6"/>
+<text x="44" y="364" class="nav-label-active">Finance</text>
+<circle cx="28" cy="404" r="3" fill="#64748b"/>
+<text x="44" y="408" class="nav-label">System</text>
+<line x1="20" y1="850" x2="200" y2="850" stroke="#334155" stroke-width="1"/>
+<circle cx="38" cy="884" r="18" fill="#3b82f6"/>
+<text x="38" y="889" font-size="12" font-weight="700" fill="#ffffff" text-anchor="middle">AD</text>
+<text x="66" y="878" font-size="13" font-weight="600" fill="#f8fafc">Admin User</text>
+<text x="66" y="892" font-size="11" fill="#10b981">● Super Admin</text>
+  </g>
+
+  <!-- Header -->
+  <g id="Screen-7-Finance-Header">
+    <rect x="220" y="0" width="1220" height="70" fill="#1e293b"/>
+<line x1="220" y1="70" x2="1440" y2="70" stroke="#334155" stroke-width="1"/>
+<text x="250" y="38" class="text-title">Finance & Revenue Analytics</text>
+<text x="250" y="55" class="text-dim">Gross Income, Dynamic Fare Rules, Payouts & Settlement Logs</text>
+<rect x="880" y="16" width="280" height="38" rx="8" fill="#0f172a" stroke="#334155" stroke-width="1"/>
+<circle cx="900" cy="35" r="5" stroke="#64748b" stroke-width="1.5" fill="none"/>
+<line x1="904" y1="39" x2="909" y2="44" stroke="#64748b" stroke-width="1.5"/>
+<text x="920" y="39" font-size="12" fill="#64748b">Search anything (Routes, IDs)...</text>
+<rect x="1180" y="18" width="105" height="34" rx="17" fill="#10b981" fill-opacity="0.15" stroke="#10b981" stroke-width="1"/>
+<circle cx="1194" cy="35" r="4" fill="#10b981"/>
+<text x="1206" y="39" font-size="11" font-weight="700" fill="#10b981">LIVE API</text>
+<rect x="1300" y="18" width="34" height="34" rx="8" fill="#0f172a" stroke="#334155" stroke-width="1"/>
+<circle cx="1317" cy="33" r="6" fill="none" stroke="#94a3b8" stroke-width="1.5"/>
+<circle cx="1322" cy="26" r="3.5" fill="#ef4444"/>
+<rect x="1345" y="18" width="34" height="34" rx="8" fill="#0f172a" stroke="#334155" stroke-width="1"/>
+<circle cx="1362" cy="35" r="5" fill="none" stroke="#94a3b8" stroke-width="1.5"/>
+  </g>
+
+  <!-- Main Content Body -->
+  <g id="Screen-7-Finance-Content" transform="translate(240, 90)">
+
+    <!-- Finance & Fare Analytics View -->
+    <g id="FinanceAnalyticsView">
+      <!-- Top 3 Finance Stat Cards -->
+      <g transform="translate(0, 0)">
+        <rect x="0" y="0" width="370" height="90" rx="8" fill="#1e293b" stroke="#334155" stroke-width="1"/>
+        <text x="20" y="28" class="kpi-lbl">Total Monthly Gross Revenue</text>
+        <text x="20" y="65" class="kpi-num">LKR 12.4M</text>
+        <text x="350" y="65" font-size="12" fill="#10b981" text-anchor="end">+14.6% vs last mo</text>
+
+        <rect x="395" y="0" width="370" height="90" rx="8" fill="#1e293b" stroke="#334155" stroke-width="1"/>
+        <text x="415" y="28" class="kpi-lbl">Operator Net Payouts</text>
+        <text x="415" y="65" class="kpi-num">LKR 9.85M</text>
+        <text x="745" y="65" font-size="12" fill="#60a5fa" text-anchor="end">Settled: 98%</text>
+
+        <rect x="790" y="0" width="370" height="90" rx="8" fill="#1e293b" stroke="#334155" stroke-width="1"/>
+        <text x="810" y="28" class="kpi-lbl">Average Ticket Value (ATV)</text>
+        <text x="810" y="65" class="kpi-num">LKR 780.00</text>
+        <text x="1140" y="65" font-size="12" fill="#10b981" text-anchor="end">+5.2%</text>
+      </g>
+
+      <!-- Revenue Chart & Fare Rule Editor -->
+      <g transform="translate(0, 110)">
+        <!-- Left: Revenue Trend Chart -->
+        <g transform="translate(0, 0)">
+          <rect x="0" y="0" width="700" height="380" rx="10" fill="#1e293b" stroke="#334155" stroke-width="1"/>
+          <text x="24" y="32" class="text-title">Revenue Trajectory &amp; Daily Inflow</text>
+          <text x="24" y="52" class="text-dim">Comparison between Cash at counter vs Online Card/QR Gateway</text>
+
+          <!-- Simulated Area Chart -->
+          <g transform="translate(60, 90)">
+            <!-- Grid Lines -->
+            <line x1="0" y1="0" x2="600" y2="0" stroke="#334155" stroke-dasharray="3 3"/>
+            <text x="-15" y="5" font-size="10" fill="#64748b" text-anchor="end">600k</text>
+
+            <line x1="0" y1="60" x2="600" y2="60" stroke="#334155" stroke-dasharray="3 3"/>
+            <text x="-15" y="65" font-size="10" fill="#64748b" text-anchor="end">450k</text>
+
+            <line x1="0" y1="120" x2="600" y2="120" stroke="#334155" stroke-dasharray="3 3"/>
+            <text x="-15" y="125" font-size="10" fill="#64748b" text-anchor="end">300k</text>
+
+            <line x1="0" y1="180" x2="600" y2="180" stroke="#334155" stroke-dasharray="3 3"/>
+            <text x="-15" y="185" font-size="10" fill="#64748b" text-anchor="end">150k</text>
+
+            <line x1="0" y1="240" x2="600" y2="240" stroke="#334155"/>
+            <text x="-15" y="245" font-size="10" fill="#64748b" text-anchor="end">0k</text>
+
+            <!-- Chart Paths -->
+            <path d="M 0 190 Q 100 120, 200 140 T 400 60 T 600 30 L 600 240 L 0 240 Z" fill="url(#chartGrad)"/>
+            <path d="M 0 190 Q 100 120, 200 140 T 400 60 T 600 30" stroke="#3b82f6" stroke-width="3" fill="none"/>
+
+            <!-- Data Points -->
+            <circle cx="200" cy="140" r="5" fill="#ffffff" stroke="#3b82f6" stroke-width="3"/>
+            <circle cx="400" cy="60" r="5" fill="#ffffff" stroke="#3b82f6" stroke-width="3"/>
+            <circle cx="600" cy="30" r="5" fill="#ffffff" stroke="#3b82f6" stroke-width="3"/>
+
+            <!-- X Axis Labels -->
+            <text x="0" y="260" font-size="11" fill="#94a3b8">Mon</text>
+            <text x="100" y="260" font-size="11" fill="#94a3b8">Tue</text>
+            <text x="200" y="260" font-size="11" fill="#94a3b8">Wed</text>
+            <text x="300" y="260" font-size="11" fill="#94a3b8">Thu</text>
+            <text x="400" y="260" font-size="11" fill="#94a3b8">Fri</text>
+            <text x="500" y="260" font-size="11" fill="#94a3b8">Sat</text>
+            <text x="600" y="260" font-size="11" fill="#94a3b8">Sun</text>
+          </g>
+        </g>
+
+        <!-- Right: Fare Calculation Rules Configurator -->
+        <g transform="translate(730, 0)">
+          <rect x="0" y="0" width="430" height="380" rx="10" fill="#1e293b" stroke="#334155" stroke-width="1"/>
+          <text x="20" y="32" class="text-title">Dynamic Fare Engine Rules</text>
+          <text x="20" y="52" class="text-dim">Configure base rate, km multipliers &amp; AC surcharge</text>
+
+          <rect x="20" y="75" width="390" height="60" rx="6" fill="#0f172a" stroke="#334155" stroke-width="1"/>
+          <text x="35" y="100" font-size="12" fill="#94a3b8">Highway Express Base Surcharge:</text>
+          <text x="390" y="100" font-size="13" class="text-white text-bold" text-anchor="end">LKR 250 / Trip</text>
+          <text x="35" y="120" font-size="11" fill="#10b981">Applied automatically on E01 / E02</text>
+
+          <rect x="20" y="145" width="390" height="60" rx="6" fill="#0f172a" stroke="#334155" stroke-width="1"/>
+          <text x="35" y="170" font-size="12" fill="#94a3b8">Luxury AC Multiplier:</text>
+          <text x="390" y="170" font-size="13" class="text-white text-bold" text-anchor="end">1.45x Rate</text>
+          <text x="35" y="190" font-size="11" fill="#60a5fa">Applies to Volvo / Scania fleet</text>
+
+          <rect x="20" y="215" width="390" height="60" rx="6" fill="#0f172a" stroke="#334155" stroke-width="1"/>
+          <text x="35" y="240" font-size="12" fill="#94a3b8">Peak Hour Surge (06:00 - 08:30):</text>
+          <text x="390" y="240" font-size="13" class="text-white text-bold" text-anchor="end">+10% Demand</text>
+          <text x="35" y="260" font-size="11" fill="#f59e0b">Dynamic adjustment enabled</text>
+
+          <rect x="20" y="305" width="390" height="44" rx="8" fill="#3b82f6"/>
+          <text x="215" y="332" class="btn-lbl">Update Fare Formula</text>
+        </g>
+      </g>
+
+      <!-- Bottom: Payment Transaction Log -->
+      <g transform="translate(0, 510)">
+        <rect x="0" y="0" width="1160" height="260" rx="10" fill="#1e293b" stroke="#334155" stroke-width="1"/>
+        <text x="24" y="32" class="text-title">Recent Payment Transactions &amp; Gateway Logs</text>
+        
+        <rect x="20" y="55" width="1120" height="32" rx="4" fill="#0f172a"/>
+        <text x="35" y="75" class="tbl-head">Txn ID</text>
+        <text x="160" y="75" class="tbl-head">Date &amp; Time</text>
+        <text x="320" y="75" class="tbl-head">Passenger Name</text>
+        <text x="520" y="75" class="tbl-head">Payment Method</text>
+        <text x="720" y="75" class="tbl-head">Trip ID</text>
+        <text x="880" y="75" class="tbl-head">Gross Amount</text>
+        <text x="1050" y="75" class="tbl-head">Gateway Status</text>
+
+        <!-- Txn 1 -->
+        <rect x="20" y="95" width="1120" height="40" fill="none"/>
+        <text x="35" y="120" class="tbl-cell text-bold">TXN-88401</text>
+        <text x="160" y="120" class="tbl-cell">2026-08-28 11:45 AM</text>
+        <text x="320" y="120" class="tbl-cell">Chaminda Vass</text>
+        <text x="520" y="120" class="tbl-cell">Visa Card (•••• 9012)</text>
+        <text x="720" y="120" class="tbl-cell">TRP-9021</text>
+        <text x="880" y="120" class="tbl-cell text-bold" fill="#f8fafc">LKR 650.00</text>
+        <rect x="1040" y="104" width="75" height="22" rx="11" fill="#10b981" fill-opacity="0.2"/>
+        <text x="1077" y="119" class="badge-txt" fill="#10b981">Success</text>
+
+        <!-- Txn 2 -->
+        <line x1="20" y1="145" x2="1140" y2="145" stroke="#334155" stroke-width="1"/>
+        <text x="35" y="170" class="tbl-cell text-bold">TXN-88402</text>
+        <text x="160" y="170" class="tbl-cell">2026-08-28 11:42 AM</text>
+        <text x="320" y="170" class="tbl-cell">Ruvini Jayawardena</text>
+        <text x="520" y="170" class="tbl-cell">LankaQR (Commercial Bank)</text>
+        <text x="720" y="170" class="tbl-cell">TRP-9022</text>
+        <text x="880" y="170" class="tbl-cell text-bold" fill="#f8fafc">LKR 950.00</text>
+        <rect x="1040" y="154" width="75" height="22" rx="11" fill="#10b981" fill-opacity="0.2"/>
+        <text x="1077" y="169" class="badge-txt" fill="#10b981">Success</text>
+      </g>
+    </g>
+  </g>
+</g>
+<!-- ======================================================== -->
+<!-- System Administration & Logs -->
+<!-- ======================================================== -->
+<g id="Screen-8-System" transform="translate(4700, 1280)">
+  <!-- Screen Outer Frame & Border -->
+  <rect x="0" y="-50" width="1440" height="40" fill="none"/>
+  <text x="0" y="-28" class="screen-tag">WIRE-08 / UI WIREFRAME</text>
+  <text x="140" y="-28" class="screen-heading">System Administration & Logs</text>
+  <text x="1440" y="-28" class="screen-desc" text-anchor="end">Role-Based Access Control, Security Audit Logs & Dispatch Alerts</text>
+
+  <!-- Screen Surface Frame -->
+  <rect x="0" y="0" width="1440" height="920" rx="12" fill="#0f172a" stroke="#334155" stroke-width="2"/>
+  
+  <!-- Sidebar -->
+  <g id="Screen-8-System-Sidebar">
+    <rect x="0" y="0" width="220" height="920" fill="#1e293b"/>
+<line x1="220" y1="0" x2="220" y2="920" stroke="#334155" stroke-width="1"/>
+<rect x="20" y="24" width="32" height="32" rx="8" fill="#3b82f6"/>
+<text x="36" y="46" font-size="16" font-weight="800" fill="#ffffff" text-anchor="middle">RR</text>
+<text x="64" y="42" font-size="16" font-weight="700" fill="#f8fafc">Rapid Route</text>
+<text x="64" y="54" font-size="10" font-weight="500" fill="#60a5fa">ADMIN SUITE</text>
+<line x1="20" y1="72" x2="200" y2="72" stroke="#334155" stroke-width="1"/>
+<circle cx="28" cy="96" r="3" fill="#64748b"/>
+<text x="44" y="100" class="nav-label">Dashboard</text>
+<circle cx="28" cy="140" r="3" fill="#64748b"/>
+<text x="44" y="144" class="nav-label">Drivers</text>
+<circle cx="28" cy="184" r="3" fill="#64748b"/>
+<text x="44" y="188" class="nav-label">Fleet</text>
+<circle cx="28" cy="228" r="3" fill="#64748b"/>
+<text x="44" y="232" class="nav-label">Routes</text>
+<circle cx="28" cy="272" r="3" fill="#64748b"/>
+<text x="44" y="276" class="nav-label">Schedules</text>
+<circle cx="28" cy="316" r="3" fill="#64748b"/>
+<text x="44" y="320" class="nav-label">Bookings</text>
+<circle cx="28" cy="360" r="3" fill="#64748b"/>
+<text x="44" y="364" class="nav-label">Finance</text>
+<rect x="12" y="386" width="196" height="38" rx="8" fill="#3b82f6" fill-opacity="0.2" stroke="#3b82f6" stroke-width="1"/>
+<circle cx="28" cy="404" r="4" fill="#3b82f6"/>
+<text x="44" y="408" class="nav-label-active">System</text>
+<line x1="20" y1="850" x2="200" y2="850" stroke="#334155" stroke-width="1"/>
+<circle cx="38" cy="884" r="18" fill="#3b82f6"/>
+<text x="38" y="889" font-size="12" font-weight="700" fill="#ffffff" text-anchor="middle">AD</text>
+<text x="66" y="878" font-size="13" font-weight="600" fill="#f8fafc">Admin User</text>
+<text x="66" y="892" font-size="11" fill="#10b981">● Super Admin</text>
+  </g>
+
+  <!-- Header -->
+  <g id="Screen-8-System-Header">
+    <rect x="220" y="0" width="1220" height="70" fill="#1e293b"/>
+<line x1="220" y1="70" x2="1440" y2="70" stroke="#334155" stroke-width="1"/>
+<text x="250" y="38" class="text-title">System Administration & Logs</text>
+<text x="250" y="55" class="text-dim">Role-Based Access Control, Security Audit Logs & Dispatch Alerts</text>
+<rect x="880" y="16" width="280" height="38" rx="8" fill="#0f172a" stroke="#334155" stroke-width="1"/>
+<circle cx="900" cy="35" r="5" stroke="#64748b" stroke-width="1.5" fill="none"/>
+<line x1="904" y1="39" x2="909" y2="44" stroke="#64748b" stroke-width="1.5"/>
+<text x="920" y="39" font-size="12" fill="#64748b">Search anything (Routes, IDs)...</text>
+<rect x="1180" y="18" width="105" height="34" rx="17" fill="#10b981" fill-opacity="0.15" stroke="#10b981" stroke-width="1"/>
+<circle cx="1194" cy="35" r="4" fill="#10b981"/>
+<text x="1206" y="39" font-size="11" font-weight="700" fill="#10b981">LIVE API</text>
+<rect x="1300" y="18" width="34" height="34" rx="8" fill="#0f172a" stroke="#334155" stroke-width="1"/>
+<circle cx="1317" cy="33" r="6" fill="none" stroke="#94a3b8" stroke-width="1.5"/>
+<circle cx="1322" cy="26" r="3.5" fill="#ef4444"/>
+<rect x="1345" y="18" width="34" height="34" rx="8" fill="#0f172a" stroke="#334155" stroke-width="1"/>
+<circle cx="1362" cy="35" r="5" fill="none" stroke="#94a3b8" stroke-width="1.5"/>
+  </g>
+
+  <!-- Main Content Body -->
+  <g id="Screen-8-System-Content" transform="translate(240, 90)">
+
+    <!-- System Administration & Security Logs -->
+    <g id="SystemAdminView">
+      <!-- Left: Admin Users & RBAC -->
+      <g transform="translate(0, 0)">
+        <rect x="0" y="0" width="560" height="780" rx="10" fill="#1e293b" stroke="#334155" stroke-width="1"/>
+        <text x="20" y="32" class="text-title">User Roles &amp; Access Control (RBAC)</text>
+        <text x="20" y="50" class="text-dim">Super Admins, Dispatchers, Depot Supervisors</text>
+
+        <!-- User 1 -->
+        <rect x="20" y="75" width="520" height="70" rx="8" fill="#0f172a" stroke="#334155" stroke-width="1"/>
+        <circle cx="55" cy="110" r="20" fill="#3b82f6"/>
+        <text x="55" y="116" font-size="14" font-weight="700" fill="#ffffff" text-anchor="middle">AU</text>
+        <text x="90" y="103" class="tbl-cell text-bold">Admin User (admin@rapidroute.lk)</text>
+        <text x="90" y="122" font-size="11" fill="#10b981">● Super Admin (Full Control)</text>
+        <text x="520" y="112" font-size="12" fill="#60a5fa" text-anchor="end">Edit Permissions</text>
+
+        <!-- User 2 -->
+        <rect x="20" y="155" width="520" height="70" rx="8" fill="#0f172a" stroke="#334155" stroke-width="1"/>
+        <circle cx="55" cy="190" r="20" fill="#f59e0b"/>
+        <text x="55" y="196" font-size="14" font-weight="700" fill="#ffffff" text-anchor="middle">DS</text>
+        <text x="90" y="183" class="tbl-cell text-bold">Kamal Perera (kamal@rapidroute.lk)</text>
+        <text x="90" y="202" font-size="11" fill="#f59e0b">● Trip Dispatcher (Schedule/Fleet)</text>
+        <text x="520" y="192" font-size="12" fill="#60a5fa" text-anchor="end">Edit Permissions</text>
+
+        <!-- User 3 -->
+        <rect x="20" y="235" width="520" height="70" rx="8" fill="#0f172a" stroke="#334155" stroke-width="1"/>
+        <circle cx="55" cy="270" r="20" fill="#8b5cf6"/>
+        <text x="55" y="276" font-size="14" font-weight="700" fill="#ffffff" text-anchor="middle">FA</text>
+        <text x="90" y="263" class="tbl-cell text-bold">Nadeesha Fernando (fin@rapidroute.lk)</text>
+        <text x="90" y="282" font-size="11" fill="#8b5cf6">● Financial Auditor (Read Only)</text>
+        <text x="520" y="272" font-size="12" fill="#60a5fa" text-anchor="end">Edit Permissions</text>
+
+        <rect x="20" y="710" width="520" height="44" rx="8" fill="#3b82f6"/>
+        <text x="280" y="737" class="btn-lbl">+ Invite New System User</text>
+      </g>
+
+      <!-- Right: System Audit Trail & Notifications Dispatcher -->
+      <g transform="translate(590, 0)">
+        <rect x="0" y="0" width="570" height="780" rx="10" fill="#1e293b" stroke="#334155" stroke-width="1"/>
+        <text x="20" y="32" class="text-title">Security &amp; Audit Trail Logs</text>
+        <text x="20" y="50" class="text-dim">Immutable logging of admin modifications &amp; API requests</text>
+
+        <!-- Audit Log 1 -->
+        <rect x="20" y="75" width="530" height="70" rx="8" fill="#0f172a" stroke="#334155" stroke-width="1"/>
+        <text x="35" y="100" class="tbl-cell text-bold">Admin Updated Route 01 Base Fare</text>
+        <text x="35" y="120" font-size="11" fill="#94a3b8">User: admin@rapidroute.lk • IP: 192.168.1.104</text>
+        <text x="535" y="100" font-size="11" fill="#60a5fa" text-anchor="end">2 mins ago</text>
+
+        <!-- Audit Log 2 -->
+        <rect x="20" y="155" width="530" height="70" rx="8" fill="#0f172a" stroke="#334155" stroke-width="1"/>
+        <text x="35" y="180" class="tbl-cell text-bold">Trip TRP-9021 Status Changed to Delayed (+10m)</text>
+        <text x="35" y="200" font-size="11" fill="#94a3b8">Actor: Dispatcher Kamal • Trigger: Automated GPS Alert</text>
+        <text x="535" y="180" font-size="11" fill="#f59e0b" text-anchor="end">14 mins ago</text>
+
+        <!-- Audit Log 3 -->
+        <rect x="20" y="235" width="530" height="70" rx="8" fill="#0f172a" stroke="#334155" stroke-width="1"/>
+        <text x="35" y="260" class="tbl-cell text-bold">Driver DRV-0012 Assigned to Bus ND-4892</text>
+        <text x="35" y="280" font-size="11" fill="#94a3b8">Actor: kamal@rapidroute.lk</text>
+        <text x="535" y="260" font-size="11" fill="#10b981" text-anchor="end">1 hour ago</text>
+
+        <!-- Broadcast Notification Box -->
+        <g transform="translate(20, 330)">
+          <rect x="0" y="0" width="530" height="420" rx="8" fill="#0f172a" stroke="#334155" stroke-width="1"/>
+          <text x="20" y="32" class="text-title">System-Wide Broadcast Dispatcher</text>
+          <text x="20" y="52" class="text-dim">Send push alerts to passenger mobile app and driver terminals</text>
+
+          <text x="20" y="90" font-size="12" fill="#94a3b8">Target Audience:</text>
+          <rect x="20" y="100" width="490" height="38" rx="6" fill="#1e293b" stroke="#334155" stroke-width="1"/>
+          <text x="35" y="124" font-size="12" class="text-white">All Passengers on Route 01 (Colombo - Kandy) ▾</text>
+
+          <text x="20" y="165" font-size="12" fill="#94a3b8">Broadcast Title:</text>
+          <rect x="20" y="175" width="490" height="38" rx="6" fill="#1e293b" stroke="#334155" stroke-width="1"/>
+          <text x="35" y="199" font-size="12" class="text-white">Expressway Weather Advisory</text>
+
+          <text x="20" y="240" font-size="12" fill="#94a3b8">Message Content:</text>
+          <rect x="20" y="250" width="490" height="80" rx="6" fill="#1e293b" stroke="#334155" stroke-width="1"/>
+          <text x="35" y="275" font-size="12" fill="#94a3b8">Heavy rainfall reported near Kadawatha. Please expect 10-15 min delays.</text>
+
+          <rect x="20" y="350" width="490" height="44" rx="8" fill="#f59e0b"/>
+          <text x="265" y="377" font-size="13" font-weight="700" fill="#0f172a" text-anchor="middle">📢 Dispatch Broadcast Notification</text>
+        </g>
+      </g>
+    </g>
+  </g>
+</g></svg>

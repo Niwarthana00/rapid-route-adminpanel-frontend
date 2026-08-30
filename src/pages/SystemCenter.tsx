@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { MegaphoneIcon, ScrollTextIcon, ShieldCheckIcon, UsersIcon } from 'lucide-react';
 import { PageHeader } from '../components/ui/PageHeader';
 import { Panel } from '../components/ui/Panel';
@@ -11,8 +11,8 @@ import { Column, DataTable } from '../components/ui/DataTable';
 import { Select } from '../components/ui/Field';
 import { AuditDiffModal } from '../components/system/AuditDiffModal';
 import { BroadcastModal } from '../components/system/BroadcastModal';
-import { auditLogs, systemNotifications, systemUsers } from '../data/system';
 import { AuditLog, SystemNotification, SystemUser } from '../types/system';
+import { systemApi } from '../services/api';
 import { dateTime, num, shortDate } from '../utils/format';
 
 export function SystemCenter() {
@@ -21,330 +21,351 @@ export function SystemCenter() {
   const [actionFilter, setActionFilter] = useState('ALL');
   const [diffLog, setDiffLog] = useState<AuditLog | null>(null);
   const [broadcastOpen, setBroadcastOpen] = useState(false);
-  const [userActive, setUserActive] = useState<Record<string, boolean>>(
-    Object.fromEntries(systemUsers.map((u) => [u.id, u.isActive]))
-  );
+  const [auditLogs, setAuditLogs] = useState<AuditLog[]>([]);
+  const [notifications, setNotifications] = useState<SystemNotification[]>([]);
+  const [systemUsers, setSystemUsers] = useState<SystemUser[]>([]);
+  const [userActive, setUserActive] = useState<Record<string, boolean>>({});
+
+  const loadSystemData = async () => {
+    try {
+      const [logs, notifs, users] = await Promise.all([
+        systemApi.getAuditLogs(),
+        systemApi.getNotifications(),
+        systemApi.getUsers(),
+      ]);
+      setAuditLogs(logs);
+      setNotifications(notifs);
+      setSystemUsers(users);
+      setUserActive(Object.fromEntries(users.map((u) => [u.id, u.isActive])));
+    } catch (err) {
+      console.error('Error loading system data:', err);
+    }
+  };
+
+  useEffect(() => {
+    loadSystemData();
+  }, []);
+
+  const handleBroadcast = async (notification: Partial<SystemNotification>) => {
+    try {
+      await systemApi.broadcastNotification(notification);
+      setBroadcastOpen(false);
+      loadSystemData();
+    } catch (err) {
+      console.error('Failed to broadcast notification:', err);
+    }
+  };
 
   const filteredLogs = auditLogs.filter(
     (l) =>
-    (tableFilter === 'ALL' || l.tableName === tableFilter) && (
-    actionFilter === 'ALL' || l.action === actionFilter)
+      (tableFilter === 'ALL' || l.tableName === tableFilter) &&
+      (actionFilter === 'ALL' || l.action === actionFilter)
   );
 
   const auditColumns: Column<AuditLog>[] = [
-  {
-    key: 'time',
-    header: 'Timestamp',
-    alwaysVisible: true,
-    sortValue: (l) => l.loggedAt,
-    render: (l) =>
-    <span className="text-xs tabular-nums text-slate-700 dark:text-slate-300">
+    {
+      key: 'time',
+      header: 'Timestamp',
+      alwaysVisible: true,
+      sortValue: (l) => l.loggedAt,
+      render: (l) => (
+        <span className="text-xs tabular-nums text-slate-700 dark:text-slate-300">
           {dateTime(l.loggedAt)}
         </span>
-
-  },
-  {
-    key: 'table',
-    header: 'Table',
-    sortValue: (l) => l.tableName,
-    render: (l) =>
-    <span className="font-mono text-xs font-semibold text-slate-900 dark:text-slate-100">
+      ),
+    },
+    {
+      key: 'table',
+      header: 'Table',
+      sortValue: (l) => l.tableName,
+      render: (l) => (
+        <span className="font-mono text-xs font-semibold text-slate-900 dark:text-slate-100">
           {l.tableName}
         </span>
-
-  },
-  {
-    key: 'action',
-    header: 'Action',
-    sortValue: (l) => l.action,
-    render: (l) => <StatusBadge label={l.action} />
-  },
-  {
-    key: 'record',
-    header: 'Record',
-    render: (l) =>
-    <span className="font-mono text-xs tabular-nums text-slate-600 dark:text-slate-400">
+      ),
+    },
+    {
+      key: 'action',
+      header: 'Action',
+      sortValue: (l) => l.action,
+      render: (l) => <StatusBadge label={l.action} />,
+    },
+    {
+      key: 'record',
+      header: 'Record',
+      render: (l) => (
+        <span className="font-mono text-xs tabular-nums text-slate-600 dark:text-slate-400">
           {l.recordRef}
         </span>
-
-  },
-  {
-    key: 'by',
-    header: 'Performed by',
-    sortValue: (l) => l.performedBy,
-    render: (l) =>
-    <span className="block max-w-[220px] truncate text-slate-700 dark:text-slate-300">
+      ),
+    },
+    {
+      key: 'by',
+      header: 'Performed by',
+      sortValue: (l) => l.performedBy,
+      render: (l) => (
+        <span className="block max-w-[220px] truncate text-slate-700 dark:text-slate-300">
           {l.performedBy}
         </span>
-
-  },
-  {
-    key: 'ip',
-    header: 'IP address',
-    render: (l) =>
-    <span className="font-mono text-xs tabular-nums text-slate-600 dark:text-slate-400">
+      ),
+    },
+    {
+      key: 'ip',
+      header: 'IP address',
+      render: (l) => (
+        <span className="font-mono text-xs tabular-nums text-slate-600 dark:text-slate-400">
           {l.ipAddress}
         </span>
-
-  },
-  {
-    key: 'diff',
-    header: '',
-    align: 'right',
-    alwaysVisible: true,
-    render: (l) =>
-    <Button size="sm" onClick={() => setDiffLog(l)}>
+      ),
+    },
+    {
+      key: 'diff',
+      header: '',
+      align: 'right',
+      alwaysVisible: true,
+      render: (l) => (
+        <Button size="sm" onClick={() => setDiffLog(l)}>
           View diff
         </Button>
+      ),
+    },
+  ];
 
-  }];
-
-
-  const notificationColumns: Column<SystemNotification>[] = [
-  {
-    key: 'title',
-    header: 'Broadcast',
-    alwaysVisible: true,
-    sortValue: (n) => n.title,
-    render: (n) =>
-    <div className="min-w-0">
+  const notifColumns: Column<SystemNotification>[] = [
+    {
+      key: 'title',
+      header: 'Notification content',
+      alwaysVisible: true,
+      sortValue: (n) => n.title,
+      render: (n) => (
+        <div className="max-w-[340px]">
           <p className="font-semibold text-slate-900 dark:text-slate-100">{n.title}</p>
-          <p className="max-w-[420px] truncate text-xs text-slate-500 dark:text-slate-400">
-            {n.body}
-          </p>
+          <p className="truncate text-xs text-slate-500">{n.body}</p>
         </div>
-
-  },
-  {
-    key: 'channel',
-    header: 'Channel',
-    sortValue: (n) => n.channel,
-    render: (n) =>
-    <span className="rounded border border-slate-200 bg-slate-50 px-1.5 py-0.5 text-[11px] font-semibold uppercase tracking-wide text-slate-600 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-300">
+      ),
+    },
+    {
+      key: 'channel',
+      header: 'Channel',
+      sortValue: (n) => n.channel,
+      render: (n) => (
+        <span className="rounded border border-slate-200 px-1.5 py-0.5 text-xs font-semibold uppercase tracking-wide text-slate-700 dark:border-slate-700 dark:text-slate-300">
           {n.channel}
         </span>
-
-  },
-  { key: 'audience', header: 'Audience', render: (n) => n.audience },
-  {
-    key: 'recipients',
-    header: 'Recipients',
-    align: 'right',
-    sortValue: (n) => n.recipients,
-    render: (n) => <span className="tabular-nums">{num(n.recipients)}</span>
-  },
-  {
-    key: 'status',
-    header: 'Delivery',
-    sortValue: (n) => n.status,
-    render: (n) => <StatusBadge label={n.status} />
-  },
-  {
-    key: 'sent',
-    header: 'Sent at',
-    align: 'right',
-    sortValue: (n) => n.sentAt,
-    render: (n) =>
-    <span className="text-xs tabular-nums text-slate-500">{dateTime(n.sentAt)}</span>
-
-  }];
-
+      ),
+    },
+    {
+      key: 'audience',
+      header: 'Target audience',
+      render: (n) => <span className="text-xs text-slate-600 dark:text-slate-400">{n.audience}</span>,
+    },
+    {
+      key: 'recipients',
+      header: 'Recipients',
+      align: 'right',
+      sortValue: (n) => n.recipients,
+      render: (n) => <span className="tabular-nums font-medium">{num(n.recipients)}</span>,
+    },
+    {
+      key: 'status',
+      header: 'Status',
+      sortValue: (n) => n.status,
+      render: (n) => <StatusBadge label={n.status} />,
+    },
+    {
+      key: 'sentAt',
+      header: 'Sent at',
+      sortValue: (n) => n.sentAt,
+      render: (n) => (
+        <span className="text-xs tabular-nums text-slate-500">
+          {dateTime(n.sentAt)}
+        </span>
+      ),
+    },
+  ];
 
   const userColumns: Column<SystemUser>[] = [
-  {
-    key: 'user',
-    header: 'Account',
-    alwaysVisible: true,
-    sortValue: (u) => u.fullName,
-    render: (u) =>
-    <div>
+    {
+      key: 'name',
+      header: 'User',
+      alwaysVisible: true,
+      sortValue: (u) => u.fullName,
+      render: (u) => (
+        <div>
           <p className="font-semibold text-slate-900 dark:text-slate-100">{u.fullName}</p>
           <p className="text-xs text-slate-500">{u.email}</p>
         </div>
-
-  },
-  {
-    key: 'role',
-    header: 'Role',
-    sortValue: (u) => u.role,
-    render: (u) =>
-    <StatusBadge
-      label={u.role}
-      tone={u.role === 'ADMIN' ? 'info' : u.role === 'DRIVER' ? 'warning' : 'neutral'} />
-
-
-  },
-  {
-    key: 'lastLogin',
-    header: 'Last login',
-    sortValue: (u) => u.lastLoginAt,
-    render: (u) =>
-    <span className="text-xs tabular-nums text-slate-600 dark:text-slate-400">
+      ),
+    },
+    {
+      key: 'role',
+      header: 'System role',
+      sortValue: (u) => u.role,
+      render: (u) => (
+        <StatusBadge
+          label={u.role}
+          tone={u.role === 'ADMIN' ? 'info' : u.role === 'DRIVER' ? 'warning' : 'neutral'}
+        />
+      ),
+    },
+    {
+      key: 'login',
+      header: 'Last login',
+      sortValue: (u) => u.lastLoginAt,
+      render: (u) => (
+        <span className="text-xs tabular-nums text-slate-600 dark:text-slate-400">
           {dateTime(u.lastLoginAt)}
         </span>
-
-  },
-  {
-    key: 'created',
-    header: 'Created',
-    sortValue: (u) => u.createdAt,
-    render: (u) =>
-    <span className="text-xs tabular-nums text-slate-500">{shortDate(u.createdAt)}</span>
-
-  },
-  {
-    key: 'active',
-    header: 'Activation',
-    align: 'right',
-    render: (u) =>
-    <div className="flex items-center justify-end gap-2">
-          <StatusBadge
-        label={userActive[u.id] ? 'ACTIVE' : 'INACTIVE'}
-        tone={userActive[u.id] ? 'success' : 'neutral'} />
-      
-          <Switch
-        checked={userActive[u.id]}
-        onChange={(next) => setUserActive((prev) => ({ ...prev, [u.id]: next }))}
-        label={`${u.fullName} account active`} />
-      
-        </div>
-
-  }];
-
+      ),
+    },
+    {
+      key: 'created',
+      header: 'Account created',
+      sortValue: (u) => u.createdAt,
+      render: (u) => (
+        <span className="text-xs tabular-nums text-slate-500">
+          {shortDate(u.createdAt)}
+        </span>
+      ),
+    },
+    {
+      key: 'active',
+      header: 'Active',
+      align: 'center',
+      render: (u) => (
+        <Switch
+          checked={userActive[u.id] ?? u.isActive}
+          onChange={(checked) =>
+            setUserActive((prev) => ({ ...prev, [u.id]: checked }))
+          }
+          aria-label={`Toggle user ${u.fullName}`}
+        />
+      ),
+    },
+  ];
 
   return (
     <div className="space-y-6">
       <PageHeader
-        title="Security, Audit Logs & System Center"
-        subtitle="Immutable change history, broadcast delivery logs and account role management."
+        title="System Administration, Audit Trail & Broadcasts"
+        subtitle="Immutable database transaction ledger, change diff inspection, emergency passenger broadcast notifications and user RBAC."
         actions={
-        <Button variant="primary" onClick={() => setBroadcastOpen(true)}>
+          <Button variant="primary" onClick={() => setBroadcastOpen(true)}>
             <MegaphoneIcon className="h-4 w-4" />
-            Send broadcast
+            Broadcast alert
           </Button>
-        } />
-      
+        }
+      />
 
       <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
         <StatCard
-          label="Audit entries (24h)"
+          label="Total audit log entries"
           value={num(auditLogs.length)}
-          hint="system.audit_logs · append only"
-          icon={<ScrollTextIcon className="h-4 w-4" />} />
-        
+          hint="Immutable database changes"
+          icon={<ScrollTextIcon className="h-4 w-4" />}
+        />
         <StatCard
-          label="Privileged accounts"
-          value={num(systemUsers.filter((u) => u.role === 'ADMIN').length)}
-          hint="ADMIN role with network-wide access"
-          icon={<ShieldCheckIcon className="h-4 w-4" />} />
-        
+          label="Broadcast notifications sent"
+          value={num(notifications.length)}
+          hint="Across SMS, Push, WhatsApp"
+          icon={<MegaphoneIcon className="h-4 w-4" />}
+        />
         <StatCard
-          label="Failed deliveries"
-          value={num(systemNotifications.filter((n) => n.status === 'FAILED').length)}
-          hint="Broadcast jobs needing retry"
-          accent="red"
-          icon={<MegaphoneIcon className="h-4 w-4" />} />
-        
+          label="Active operators & admins"
+          value={num(systemUsers.filter((u) => u.isActive).length)}
+          hint={`of ${systemUsers.length} provisioned accounts`}
+          icon={<UsersIcon className="h-4 w-4" />}
+        />
         <StatCard
-          label="Deactivated accounts"
-          value={num(Object.values(userActive).filter((v) => !v).length)}
-          hint="Blocked from signing in"
-          icon={<UsersIcon className="h-4 w-4" />} />
-        
+          label="System security status"
+          value="ENFORCED"
+          hint="PostgreSQL RLS & MFA active"
+          accent="blue"
+          icon={<ShieldCheckIcon className="h-4 w-4" />}
+        />
       </div>
 
-      <Tabs
-        items={[
-        { id: 'audit', label: 'Audit trail', count: auditLogs.length },
-        { id: 'broadcast', label: 'Notification centre', count: systemNotifications.length },
-        { id: 'users', label: 'Users & roles', count: systemUsers.length }]
-        }
-        value={tab}
-        onChange={setTab} />
-      
-
-      {tab === 'audit' &&
       <Panel bodyClassName="p-0">
-          <DataTable
-          rows={filteredLogs}
-          columns={auditColumns}
-          rowKey={(l) => l.id}
-          searchValue={(l) => `${l.tableName} ${l.recordRef} ${l.performedBy} ${l.ipAddress}`}
-          searchPlaceholder="Search record, user or IP…"
-          pageSize={8}
-          toolbarLeft={
-          <div className="flex items-center gap-2">
+        <div className="border-b border-slate-200 px-4 py-3 dark:border-slate-800">
+          <Tabs
+            active={tab}
+            onChange={setTab}
+            tabs={[
+              { id: 'audit', label: 'Database Audit Log Ledger', count: auditLogs.length },
+              { id: 'notifications', label: 'Broadcast History', count: notifications.length },
+              { id: 'users', label: 'User RBAC & Access Management', count: systemUsers.length },
+            ]}
+          />
+        </div>
+
+        {tab === 'audit' ? (
+          <div>
+            <div className="flex flex-wrap items-center gap-3 border-b border-slate-100 px-4 py-3 dark:border-slate-800">
+              <div className="flex items-center gap-2">
+                <span className="text-xs font-semibold text-slate-500">Table:</span>
                 <Select
-              aria-label="Table filter"
-              value={tableFilter}
-              onChange={(e) => setTableFilter(e.target.value)}
-              className="w-[170px] font-mono text-xs">
-              
+                  className="w-40"
+                  value={tableFilter}
+                  onChange={(e) => setTableFilter(e.target.value)}>
                   <option value="ALL">All tables</option>
-                  {[
-              'biz.bookings',
-              'fin.payments',
-              'biz.trips',
-              'fin.fare_rules',
-              'core.drivers',
-              'core.vehicles'].
-              map((t) =>
-              <option key={t} value={t}>
-                      {t}
-                    </option>
-              )}
+                  <option value="biz.bookings">biz.bookings</option>
+                  <option value="biz.trips">biz.trips</option>
+                  <option value="fin.payments">fin.payments</option>
+                  <option value="fin.fare_rules">fin.fare_rules</option>
+                  <option value="core.drivers">core.drivers</option>
+                  <option value="core.vehicles">core.vehicles</option>
                 </Select>
+              </div>
+              <div className="flex items-center gap-2">
+                <span className="text-xs font-semibold text-slate-500">Action:</span>
                 <Select
-              aria-label="Action filter"
-              value={actionFilter}
-              onChange={(e) => setActionFilter(e.target.value)}
-              className="w-[130px]">
-              
+                  className="w-32"
+                  value={actionFilter}
+                  onChange={(e) => setActionFilter(e.target.value)}>
                   <option value="ALL">All actions</option>
                   <option value="INSERT">INSERT</option>
                   <option value="UPDATE">UPDATE</option>
                   <option value="DELETE">DELETE</option>
                 </Select>
               </div>
-          } />
-        
-        </Panel>
-      }
-
-      {tab === 'broadcast' &&
-      <Panel bodyClassName="p-0" title="Broadcast delivery log">
+            </div>
+            <DataTable
+              rows={filteredLogs}
+              columns={auditColumns}
+              rowKey={(l) => l.id}
+              searchValue={(l) => `${l.tableName} ${l.recordRef} ${l.performedBy} ${l.ipAddress}`}
+              searchPlaceholder="Search audit trail by table, record ref, user, IP…"
+              pageSize={10}
+            />
+          </div>
+        ) : tab === 'notifications' ? (
           <DataTable
-          rows={systemNotifications}
-          columns={notificationColumns}
-          rowKey={(n) => n.id}
-          searchValue={(n) => `${n.title} ${n.body} ${n.channel} ${n.audience}`}
-          searchPlaceholder="Search broadcast or audience…"
-          pageSize={8}
-          toolbarRight={
-          <Button size="sm" variant="primary" onClick={() => setBroadcastOpen(true)}>
-                <MegaphoneIcon className="h-3.5 w-3.5" />
-                New broadcast
-              </Button>
-          } />
-        
-        </Panel>
-      }
-
-      {tab === 'users' &&
-      <Panel bodyClassName="p-0" title="User accounts & role permissions">
+            rows={notifications}
+            columns={notifColumns}
+            rowKey={(n) => n.id}
+            searchValue={(n) => `${n.title} ${n.body} ${n.audience} ${n.channel}`}
+            searchPlaceholder="Search broadcast dispatches…"
+            pageSize={10}
+          />
+        ) : (
           <DataTable
-          rows={systemUsers}
-          columns={userColumns}
-          rowKey={(u) => u.id}
-          searchValue={(u) => `${u.fullName} ${u.email} ${u.role}`}
-          searchPlaceholder="Search account, email or role…"
-          pageSize={8} />
-        
-        </Panel>
-      }
+            rows={systemUsers}
+            columns={userColumns}
+            rowKey={(u) => u.id}
+            searchValue={(u) => `${u.fullName} ${u.email} ${u.role}`}
+            searchPlaceholder="Search system users…"
+            pageSize={10}
+          />
+        )}
+      </Panel>
 
       <AuditDiffModal log={diffLog} onClose={() => setDiffLog(null)} />
-      <BroadcastModal open={broadcastOpen} onClose={() => setBroadcastOpen(false)} />
-    </div>);
 
+      <BroadcastModal
+        open={broadcastOpen}
+        onClose={() => setBroadcastOpen(false)}
+        onSend={handleBroadcast}
+      />
+    </div>
+  );
 }

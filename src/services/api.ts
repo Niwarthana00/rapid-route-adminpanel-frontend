@@ -1,4 +1,4 @@
-import axios, { AxiosError, AxiosInstance, AxiosRequestConfig, AxiosResponse } from 'axios';
+import axios, { AxiosError, AxiosInstance, AxiosResponse } from 'axios';
 import {
   Driver,
   DriverDocument,
@@ -20,30 +20,25 @@ import {
   AuditLog,
   SystemNotification,
   SystemUser,
-  HeaderNotification
+  HeaderNotification,
+  LiveBus,
 } from '../types';
 
-import { drivers as mockDrivers, driverDocuments as mockDocuments } from '../data/drivers';
-import { vehicles as mockVehicles, maintenanceLogs as mockMaintenanceLogs, driverAssignments as mockAssignments } from '../data/fleet';
-import { liveBuses as mockLiveBuses } from '../data/liveFleet';
-import { halts as mockHalts, routes as mockRoutes } from '../data/routes';
-import { schedules as mockSchedules, trips as mockTrips, tripHaltLogsTRP12 as mockHaltLogs } from '../data/schedules';
-import { bookings as mockBookings, passengers as mockPassengers, SEAT_LAYOUT_WP_NA_7741 } from '../data/bookings';
-import { fareRules as mockFareRules, payments as mockPayments, revenueFacts as mockRevenueFacts, revenueTrends as mockRevenueTrends } from '../data/finance';
-import { auditLogs as mockAuditLogs, systemNotifications as mockNotifications, systemUsers as mockUsers, headerNotifications as mockHeaderNotifications } from '../data/system';
-
-const API_BASE_URL = import.meta.env.VITE_API_BASE_URL || 'http://localhost:5000/api/v1';
+const API_BASE_URL = (import.meta as any).env?.VITE_API_BASE_URL || 'http://localhost:5000/api/v1';
 
 export const apiClient: AxiosInstance = axios.create({
   baseURL: API_BASE_URL,
-  timeout: 10000,
+  withCredentials: true,
+  timeout: 60000,
   headers: {
     'Content-Type': 'application/json',
     Accept: 'application/json',
   },
 });
 
-// Request Interceptor: Attach Auth Token if available
+export const api = apiClient;
+
+// Request Interceptor: Attach Auth Token if present
 apiClient.interceptors.request.use(
   (config) => {
     const token = localStorage.getItem('rapid_route_token');
@@ -60,261 +55,185 @@ apiClient.interceptors.response.use(
   (response: AxiosResponse) => response,
   (error: AxiosError) => {
     if (error.response?.status === 401) {
-      // Unauthorized handling
       console.warn('[API Auth] Session expired or unauthorized');
     }
     return Promise.reject(error);
   }
 );
 
+function unwrap<T>(r: AxiosResponse<any>): T {
+  if (r.data && typeof r.data === 'object' && 'data' in r.data && r.data.data !== undefined) {
+    return r.data.data as T;
+  }
+  return r.data as T;
+}
+
 /**
- * Safe API wrapper that calls the real backend with a fallback to mock data
- * when the backend is offline or during frontend development.
+ * Standard API call helper that unwraps { success: true, data: [...] } responses
+ * or returns direct response arrays/objects.
  */
-async function apiCallWithFallback<T>(
-  apiCall: () => Promise<AxiosResponse<T>>,
-  fallbackData: T
+async function callApi<T>(
+  apiCall: () => Promise<AxiosResponse<any>>,
+  fallback: T
 ): Promise<T> {
   try {
     const response = await apiCall();
-    return response.data;
+    if (response.data !== undefined && response.data !== null) {
+      if (
+        typeof response.data === 'object' &&
+        'data' in response.data &&
+        response.data.data !== undefined
+      ) {
+        return response.data.data as T;
+      }
+      return response.data as T;
+    }
+    return fallback;
   } catch (error) {
-    // Gracefully fallback to mock data when network fails
-    return fallbackData;
+    console.error('[API Network Error]:', error);
+    return fallback;
   }
 }
 
 // 1. Dashboard API
 export const dashboardApi = {
   getSummaryStats: () =>
-    apiCallWithFallback(
+    callApi(
       () => apiClient.get('/dashboard/summary'),
       {
-        activeBuses: mockLiveBuses.length,
-        inServiceVehicles: mockVehicles.filter((v) => v.status === 'IN_SERVICE').length,
-        todayPassengerCount: 28412,
-        passengerCountDelta: '6.4%',
-        grossRevenueLkr: 5284600,
-        revenueDelta: '3.1%',
-        outOfServiceCount: mockVehicles.filter((v) => v.status === 'REPAIR' || v.status === 'MAINTENANCE').length,
-        delayedTripsCount: mockTrips.filter((t) => t.status === 'DELAYED').length,
-        expiringDocsCount: 4,
+        activeBuses: 0,
+        inServiceVehicles: 0,
+        todayPassengerCount: 0,
+        passengerCountDelta: '0%',
+        grossRevenueLkr: 0,
+        revenueDelta: '0%',
+        outOfServiceCount: 0,
+        delayedTripsCount: 0,
+        expiringDocsCount: 0,
       }
     ),
-  getLiveFleet: () =>
-    apiCallWithFallback(() => apiClient.get<typeof mockLiveBuses>('/dashboard/live-fleet'), mockLiveBuses),
-  getActiveTrips: () =>
-    apiCallWithFallback(
-      () => apiClient.get<Trip[]>('/dashboard/active-trips'),
-      mockTrips.filter((t) => ['SCHEDULED', 'BOARDING', 'DEPARTED', 'IN_PROGRESS', 'DELAYED'].includes(t.status))
-    ),
+  getLiveFleet: () => callApi(() => apiClient.get<LiveBus[]>('/dashboard/live-fleet'), [] as LiveBus[]),
+  getActiveTrips: () => callApi(() => apiClient.get<Trip[]>('/dashboard/active-trips'), [] as Trip[]),
   dispatchReplacementBus: (payload: {
     tripId: string;
     vehicleId: string;
     driverId: string;
-    haltId: string;
-    notificationChannel: string;
-    note: string;
+    haltId?: string;
+    notificationChannel?: string;
+    note?: string;
   }) =>
-    apiCallWithFallback(
-      () => apiClient.post('/dashboard/dispatch-replacement', payload),
-      { success: true, message: 'Replacement bus dispatched successfully', dispatchId: 'DSP-' + Date.now() }
-    ),
+    apiClient.post('/dashboard/dispatch-replacement', payload).then(unwrap),
 };
 
 // 2. Drivers API
 export const driversApi = {
-  getDrivers: () =>
-    apiCallWithFallback(() => apiClient.get<Driver[]>('/drivers'), mockDrivers),
+  getDrivers: (params?: { status?: string; search?: string }) =>
+    callApi(() => apiClient.get<Driver[]>('/drivers', { params }), [] as Driver[]),
   getDriverById: (id: string) =>
-    apiCallWithFallback(
-      () => apiClient.get<Driver>(`/drivers/${id}`),
-      mockDrivers.find((d) => d.id === id) || mockDrivers[0]
-    ),
+    apiClient.get<Driver>(`/drivers/${id}`).then((r) => unwrap<Driver>(r)),
   createDriver: (driver: Partial<Driver>) =>
-    apiCallWithFallback(
-      () => apiClient.post<Driver>('/drivers', driver),
-      { ...mockDrivers[0], ...driver, id: `D-${Date.now().toString().slice(-4)}` } as Driver
-    ),
+    apiClient.post<Driver>('/drivers', driver).then((r) => unwrap<Driver>(r)),
   updateDriver: (id: string, driver: Partial<Driver>) =>
-    apiCallWithFallback(
-      () => apiClient.put<Driver>(`/drivers/${id}`, driver),
-      { ...mockDrivers[0], ...driver, id } as Driver
-    ),
+    apiClient.put<Driver>(`/drivers/${id}`, driver).then((r) => unwrap<Driver>(r)),
   deleteDriver: (id: string) =>
-    apiCallWithFallback(() => apiClient.delete(`/drivers/${id}`), { success: true }),
+    apiClient.delete(`/drivers/${id}`).then((r) => unwrap<any>(r)),
   getDocuments: (driverId?: string) =>
-    apiCallWithFallback(
-      () => apiClient.get<DriverDocument[]>('/drivers/documents', { params: { driverId } }),
-      driverId ? mockDocuments.filter((doc) => doc.driverId === driverId) : mockDocuments
-    ),
-  verifyDocument: (docId: string, status: 'VERIFIED' | 'REJECTED', notes?: string) =>
-    apiCallWithFallback(
-      () => apiClient.post(`/drivers/documents/${docId}/verify`, { status, notes }),
-      { success: true, docId, status }
-    ),
+    callApi(() => apiClient.get<DriverDocument[]>('/drivers/documents', { params: { driverId } }), [] as DriverDocument[]),
+  verifyDocument: (docId: string, status: 'VERIFIED' | 'REJECTED', verifiedBy?: string) =>
+    apiClient.post(`/drivers/documents/${docId}/verify`, { status, verifiedBy }).then(unwrap),
 };
 
 // 3. Fleet & Maintenance API
 export const fleetApi = {
-  getVehicles: () =>
-    apiCallWithFallback(() => apiClient.get<Vehicle[]>('/fleet/vehicles'), mockVehicles),
+  getVehicles: () => callApi(() => apiClient.get<Vehicle[]>('/fleet/vehicles'), [] as Vehicle[]),
   getVehicleById: (id: string) =>
-    apiCallWithFallback(
-      () => apiClient.get<Vehicle>(`/fleet/vehicles/${id}`),
-      mockVehicles.find((v) => v.id === id) || mockVehicles[0]
-    ),
+    apiClient.get<Vehicle>(`/fleet/vehicles/${id}`).then((r) => unwrap<Vehicle>(r)),
   createVehicle: (vehicle: Partial<Vehicle>) =>
-    apiCallWithFallback(
-      () => apiClient.post<Vehicle>('/fleet/vehicles', vehicle),
-      { ...mockVehicles[0], ...vehicle, id: `V-${Date.now().toString().slice(-4)}` } as Vehicle
-    ),
+    apiClient.post<Vehicle>('/fleet/vehicles', vehicle).then((r) => unwrap<Vehicle>(r)),
   updateVehicle: (id: string, vehicle: Partial<Vehicle>) =>
-    apiCallWithFallback(
-      () => apiClient.put<Vehicle>(`/fleet/vehicles/${id}`, vehicle),
-      { ...mockVehicles[0], ...vehicle, id } as Vehicle
-    ),
+    apiClient.put<Vehicle>(`/fleet/vehicles/${id}`, vehicle).then((r) => unwrap<Vehicle>(r)),
   getMaintenanceLogs: (vehicleId?: string) =>
-    apiCallWithFallback(
-      () => apiClient.get<MaintenanceLog[]>('/fleet/maintenance', { params: { vehicleId } }),
-      vehicleId ? mockMaintenanceLogs.filter((m) => m.vehicleId === vehicleId) : mockMaintenanceLogs
-    ),
+    callApi(() => apiClient.get<MaintenanceLog[]>('/fleet/maintenance', { params: { vehicleId } }), [] as MaintenanceLog[]),
   createMaintenanceLog: (log: Partial<MaintenanceLog>) =>
-    apiCallWithFallback(
-      () => apiClient.post<MaintenanceLog>('/fleet/maintenance', log),
-      { ...mockMaintenanceLogs[0], ...log, id: `LOG-${Date.now().toString().slice(-4)}` } as MaintenanceLog
-    ),
+    apiClient.post<MaintenanceLog>('/fleet/maintenance', log).then((r) => unwrap<MaintenanceLog>(r)),
   getDriverAssignments: () =>
-    apiCallWithFallback(() => apiClient.get<DriverAssignment[]>('/fleet/assignments'), mockAssignments),
+    callApi(() => apiClient.get<DriverAssignment[]>('/fleet/assignments'), [] as DriverAssignment[]),
 };
 
 // 4. Routes & Halts API
 export const routesApi = {
-  getRoutes: () =>
-    apiCallWithFallback(() => apiClient.get<TransitRoute[]>('/routes'), mockRoutes),
+  getRoutes: () => callApi(() => apiClient.get<TransitRoute[]>('/routes'), [] as TransitRoute[]),
   getRouteById: (id: string) =>
-    apiCallWithFallback(
-      () => apiClient.get<TransitRoute>(`/routes/${id}`),
-      mockRoutes.find((r) => r.id === id) || mockRoutes[0]
-    ),
+    apiClient.get<TransitRoute>(`/routes/${id}`).then((r) => unwrap<TransitRoute>(r)),
   createRoute: (route: Partial<TransitRoute>) =>
-    apiCallWithFallback(
-      () => apiClient.post<TransitRoute>('/routes', route),
-      { ...mockRoutes[0], ...route, id: `R-${Date.now().toString().slice(-4)}` } as TransitRoute
-    ),
+    apiClient.post<TransitRoute>('/routes', route).then((r) => unwrap<TransitRoute>(r)),
   updateRoute: (id: string, route: Partial<TransitRoute>) =>
-    apiCallWithFallback(
-      () => apiClient.put<TransitRoute>(`/routes/${id}`, route),
-      { ...mockRoutes[0], ...route, id } as TransitRoute
-    ),
-  getHalts: () =>
-    apiCallWithFallback(() => apiClient.get<Halt[]>('/halts'), mockHalts),
+    apiClient.put<TransitRoute>(`/routes/${id}`, route).then((r) => unwrap<TransitRoute>(r)),
+  getHalts: () => callApi(() => apiClient.get<Halt[]>('/halts'), [] as Halt[]),
   createHalt: (halt: Partial<Halt>) =>
-    apiCallWithFallback(
-      () => apiClient.post<Halt>('/halts', halt),
-      { ...mockHalts[0], ...halt, id: `H-${Date.now().toString().slice(-3)}` } as Halt
-    ),
+    apiClient.post<Halt>('/halts', halt).then((r) => unwrap<Halt>(r)),
 };
 
-// 5. Schedules & Timetable API
+// 5. Schedules & Trips API
 export const schedulesApi = {
-  getSchedules: () =>
-    apiCallWithFallback(() => apiClient.get<Schedule[]>('/schedules'), mockSchedules),
+  getSchedules: () => callApi(() => apiClient.get<Schedule[]>('/schedules'), [] as Schedule[]),
   createSchedule: (schedule: Partial<Schedule>) =>
-    apiCallWithFallback(
-      () => apiClient.post<Schedule>('/schedules', schedule),
-      { ...mockSchedules[0], ...schedule, id: `SCH-${Date.now().toString().slice(-4)}` } as Schedule
-    ),
+    apiClient.post<Schedule>('/schedules', schedule).then((r) => unwrap<Schedule>(r)),
   updateSchedule: (id: string, schedule: Partial<Schedule>) =>
-    apiCallWithFallback(
-      () => apiClient.put<Schedule>(`/schedules/${id}`, schedule),
-      { ...mockSchedules[0], ...schedule, id } as Schedule
-    ),
-  getTrips: () =>
-    apiCallWithFallback(() => apiClient.get<Trip[]>('/trips'), mockTrips),
+    apiClient.put<Schedule>(`/schedules/${id}`, schedule).then((r) => unwrap<Schedule>(r)),
+  getTrips: (params?: { status?: string; date?: string; routeId?: string }) =>
+    callApi(() => apiClient.get<Trip[]>('/trips', { params }), [] as Trip[]),
   updateTripStatus: (tripId: string, status: Trip['status'], delayMinutes?: number, delayReason?: string) =>
-    apiCallWithFallback(
-      () => apiClient.patch(`/trips/${tripId}/status`, { status, delayMinutes, delayReason }),
-      { success: true, tripId, status, delayMinutes, delayReason }
-    ),
+    apiClient.patch(`/trips/${tripId}/status`, { status, delayMinutes, delayReason }).then(unwrap),
   getTripHaltLogs: (tripRef: string) =>
-    apiCallWithFallback(
-      () => apiClient.get<TripHaltLog[]>(`/trips/${tripRef}/logs`),
-      mockHaltLogs
-    ),
+    callApi(() => apiClient.get<TripHaltLog[]>(`/trips/${tripRef}/logs`), [] as TripHaltLog[]),
 };
 
 // 6. Bookings & Passengers API
 export const bookingsApi = {
-  getBookings: () =>
-    apiCallWithFallback(() => apiClient.get<Booking[]>('/bookings'), mockBookings),
+  getBookings: (params?: { search?: string; status?: string }) =>
+    callApi(() => apiClient.get<Booking[]>('/bookings', { params }), [] as Booking[]),
   getBookingById: (id: string) =>
-    apiCallWithFallback(
-      () => apiClient.get<Booking>(`/bookings/${id}`),
-      mockBookings.find((b) => b.id === id) || mockBookings[0]
-    ),
-  createBooking: (booking: Partial<Booking>) =>
-    apiCallWithFallback(
-      () => apiClient.post<Booking>('/bookings', booking),
-      { ...mockBookings[0], ...booking, id: `BK-${Date.now().toString().slice(-4)}`, bookingRef: `RR-BK-${Date.now().toString().slice(-5)}` } as Booking
-    ),
+    apiClient.get<Booking>(`/bookings/${id}`).then((r) => unwrap<Booking>(r)),
+  createBooking: (booking: {
+    passengerName: string;
+    passengerPhone: string;
+    passengerEmail?: string;
+    tripId: string;
+    boardingHaltId: string;
+    alightingHaltId: string;
+    seatNo: string;
+    fareLkr: number;
+  }) => apiClient.post<Booking>('/bookings', booking).then((r) => unwrap<Booking>(r)),
   cancelBooking: (id: string, reason: string) =>
-    apiCallWithFallback(
-      () => apiClient.post(`/bookings/${id}/cancel`, { reason }),
-      { success: true, id, status: 'CANCELLED', reason }
-    ),
+    apiClient.post(`/bookings/${id}/cancel`, { reason }).then(unwrap),
   getSeatLayout: (vehicleId?: string) =>
-    apiCallWithFallback(
-      () => apiClient.get<Seat[]>('/bookings/seat-map', { params: { vehicleId } }),
-      SEAT_LAYOUT_WP_NA_7741
-    ),
-  getPassengers: () =>
-    apiCallWithFallback(() => apiClient.get<Passenger[]>('/passengers'), mockPassengers),
+    callApi(() => apiClient.get<Seat[]>('/bookings/seat-map', { params: { vehicleId } }), [] as Seat[]),
+  getPassengers: () => callApi(() => apiClient.get<Passenger[]>('/passengers'), [] as Passenger[]),
 };
 
 // 7. Finance & Fare Rules API
 export const financeApi = {
-  getFareRules: () =>
-    apiCallWithFallback(() => apiClient.get<FareRule[]>('/finance/fare-rules'), mockFareRules),
+  getFareRules: () => callApi(() => apiClient.get<FareRule[]>('/finance/fare-rules'), [] as FareRule[]),
   createFareRule: (rule: Partial<FareRule>) =>
-    apiCallWithFallback(
-      () => apiClient.post<FareRule>('/finance/fare-rules', rule),
-      { ...mockFareRules[0], ...rule, id: `FR-${Date.now().toString().slice(-3)}` } as FareRule
-    ),
+    apiClient.post<FareRule>('/finance/fare-rules', rule).then((r) => unwrap<FareRule>(r)),
   updateFareRule: (id: string, rule: Partial<FareRule>) =>
-    apiCallWithFallback(
-      () => apiClient.put<FareRule>(`/finance/fare-rules/${id}`, rule),
-      { ...mockFareRules[0], ...rule, id } as FareRule
-    ),
-  getPayments: () =>
-    apiCallWithFallback(() => apiClient.get<Payment[]>('/finance/payments'), mockPayments),
-  getRevenueFacts: () =>
-    apiCallWithFallback(() => apiClient.get<TripRevenueFact[]>('/finance/revenue-facts'), mockRevenueFacts),
-  getRevenueTrends: () =>
-    apiCallWithFallback(() => apiClient.get<RevenueTrendPoint[]>('/finance/revenue-trends'), mockRevenueTrends),
+    apiClient.put<FareRule>(`/finance/fare-rules/${id}`, rule).then((r) => unwrap<FareRule>(r)),
+  getPayments: () => callApi(() => apiClient.get<Payment[]>('/finance/payments'), [] as Payment[]),
+  getRevenueFacts: () => callApi(() => apiClient.get<TripRevenueFact[]>('/finance/revenue-facts'), [] as TripRevenueFact[]),
+  getRevenueTrends: (days = 7) =>
+    callApi(() => apiClient.get<RevenueTrendPoint[]>('/finance/revenue-trends', { params: { days } }), [] as RevenueTrendPoint[]),
 };
 
 // 8. System & Audit Center API
 export const systemApi = {
-  getAuditLogs: () =>
-    apiCallWithFallback(() => apiClient.get<AuditLog[]>('/system/audit-logs'), mockAuditLogs),
-  getNotifications: () =>
-    apiCallWithFallback(() => apiClient.get<SystemNotification[]>('/system/notifications'), mockNotifications),
+  getAuditLogs: () => callApi(() => apiClient.get<AuditLog[]>('/system/audit-logs'), [] as AuditLog[]),
+  getNotifications: () => callApi(() => apiClient.get<SystemNotification[]>('/system/notifications'), [] as SystemNotification[]),
   broadcastNotification: (notification: Partial<SystemNotification>) =>
-    apiCallWithFallback(
-      () => apiClient.post<SystemNotification>('/system/notifications', notification),
-      {
-        ...mockNotifications[0],
-        ...notification,
-        id: `NOTIF-${Date.now().toString().slice(-4)}`,
-        status: 'SENT',
-        sentAt: new Date().toISOString(),
-      } as SystemNotification
-    ),
-  getUsers: () =>
-    apiCallWithFallback(() => apiClient.get<SystemUser[]>('/system/users'), mockUsers),
+    apiClient.post<SystemNotification>('/system/notifications', notification).then((r) => unwrap<SystemNotification>(r)),
+  getUsers: () => callApi(() => apiClient.get<SystemUser[]>('/system/users'), [] as SystemUser[]),
   getHeaderNotifications: () =>
-    apiCallWithFallback(() => apiClient.get<HeaderNotification[]>('/system/header-notifications'), mockHeaderNotifications),
+    callApi(() => apiClient.get<HeaderNotification[]>('/system/header-notifications'), [] as HeaderNotification[]),
 };
 
 export default {

@@ -1,11 +1,11 @@
 export type TripStatus =
-'SCHEDULED' |
-'BOARDING' |
-'DEPARTED' |
-'IN_PROGRESS' |
-'COMPLETED' |
-'CANCELLED' |
-'DELAYED';
+  | 'SCHEDULED'
+  | 'BOARDING'
+  | 'DEPARTED'
+  | 'IN_PROGRESS'
+  | 'COMPLETED'
+  | 'CANCELLED'
+  | 'DELAYED';
 
 export type DayOfWeek = 'MON' | 'TUE' | 'WED' | 'THU' | 'FRI' | 'SAT' | 'SUN';
 
@@ -59,17 +59,18 @@ export interface TripHaltLog {
 }
 
 export type BookingStatus =
-'PENDING' |
-'CONFIRMED' |
-'CANCELLED' |
-'COMPLETED' |
-'NO_SHOW';
+  | 'CONFIRMED'
+  | 'PENDING'
+  | 'CANCELLED'
+  | 'COMPLETED'
+  | 'NO_SHOW';
 
 export interface Booking {
   id: string;
   bookingRef: string;
   passengerName: string;
   passengerPhone: string;
+  passengerEmail?: string;
   routeNumber: string;
   routeName: string;
   serviceDate: string;
@@ -82,7 +83,7 @@ export interface Booking {
   cancelReason?: string;
 }
 
-export type SeatType = 'STANDARD' | 'PREMIUM' | 'DISABLED' | 'FRONT_ROW';
+export type SeatType = 'STANDARD' | 'PREMIUM' | 'FRONT_ROW' | 'DISABLED';
 
 export interface Seat {
   seatNo: string;
@@ -103,4 +104,21 @@ export interface Passenger {
   totalSpentLkr: number;
   loyaltyPoints: number;
   joinedAt: string;
+}
+
+export interface LiveBus {
+  id: string;
+  registrationNo: string;
+  routeNumber: string;
+  routeName?: string;
+  driverName: string;
+  status: TripStatus;
+  speedKmh: number;
+  occupancy: number;
+  capacity: number;
+  currentHaltIndex: number;
+  totalHalts: number;
+  currentHaltName: string;
+  lat: number;
+  lng: number;
 }
